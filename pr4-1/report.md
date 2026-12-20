@@ -14,17 +14,17 @@ sudo snort -c /usr/local/etc/snort/snort.lua -i enp0s1 -A alert_fast -k none
 
 **Правило:**
 ```
-alert icmp any any -> $HOME_NET any (msg:"ICMP ping detected"; sid:10000001; rev:1;)
+alert icmp any any -> $HOME_NET any (msg:"ICMP ping detected, Khustochka Kutsko"; sid:10000001; rev:1;)
 ```
 
 **Результат:**
 ```
-12/20-13:39:43.869153 [**] [1:10000001:1] "ICMP ping detected" [**] [Priority: 0] {ICMP} 10.10.23.245 -> 10.10.23.244
-12/20-13:39:43.869289 [**] [1:10000001:1] "ICMP ping detected" [**] [Priority: 0] {ICMP} 10.10.23.244 -> 10.10.23.245
-12/20-13:39:44.933905 [**] [1:10000001:1] "ICMP ping detected" [**] [Priority: 0] {ICMP} 10.10.23.245 -> 10.10.23.244
-12/20-13:39:44.934093 [**] [1:10000001:1] "ICMP ping detected" [**] [Priority: 0] {ICMP} 10.10.23.244 -> 10.10.23.245
-12/20-13:39:45.935583 [**] [1:10000001:1] "ICMP ping detected" [**] [Priority: 0] {ICMP} 10.10.23.245 -> 10.10.23.244
-12/20-13:39:45.935632 [**] [1:10000001:1] "ICMP ping detected" [**] [Priority: 0] {ICMP} 10.10.23.244 -> 10.10.23.245
+12/20-14:03:30.823294 [**] [1:10000001:1] "ICMP ping detected, Khustochka Kutsko" [**] [Priority: 0] {ICMP} 10.10.23.245 -> 10.10.23.244
+12/20-14:03:30.823407 [**] [1:10000001:1] "ICMP ping detected, Khustochka Kutsko" [**] [Priority: 0] {ICMP} 10.10.23.244 -> 10.10.23.245
+12/20-14:03:31.878305 [**] [1:10000001:1] "ICMP ping detected, Khustochka Kutsko" [**] [Priority: 0] {ICMP} 10.10.23.245 -> 10.10.23.244
+12/20-14:03:31.878341 [**] [1:10000001:1] "ICMP ping detected, Khustochka Kutsko" [**] [Priority: 0] {ICMP} 10.10.23.244 -> 10.10.23.245
+12/20-14:03:32.901465 [**] [1:10000001:1] "ICMP ping detected, Khustochka Kutsko" [**] [Priority: 0] {ICMP} 10.10.23.245 -> 10.10.23.244
+12/20-14:03:32.901513 [**] [1:10000001:1] "ICMP ping detected, Khustochka Kutsko" [**] [Priority: 0] {ICMP} 10.10.23.244 -> 10.10.23.245
 ```
 
 **Вывод:**
