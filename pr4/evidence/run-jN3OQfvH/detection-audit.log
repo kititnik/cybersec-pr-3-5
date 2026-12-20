@@ -1,0 +1,781 @@
+--0390dd5d-A--
+[19/Dec/2026:13:41:26.887123 +0000] ayaJhpjXF5Elauczrc9DEwAAAAA 10.0.2.2 38504 10.0.2.15 80
+--0390dd5d-B--
+GET /item.php?id=3 HTTP/1.1
+Host: 127.0.0.1:8084
+User-Agent: curl/8.5.0
+Accept: */*
+X-PR4-Case: detection-normal
+
+--0390dd5d-F--
+HTTP/1.1 200 OK
+Content-Length: 1
+Content-Type: text/html; charset=UTF-8
+
+--0390dd5d-E--
+3
+--0390dd5d-H--
+Message: Warning. Pattern match "(?:^([\\d.]+|\\[[\\da-f:]+\\]|[\\da-f:]+)(:[\\d]+)?$)" at REQUEST_HEADERS:Host. [file "/opt/pr4-crs/rules/REQUEST-920-PROTOCOL-ENFORCEMENT.conf"] [line "773"] [id "920350"] [msg "Host header is a numeric IP address"] [data "127.0.0.1:8084"] [severity "WARNING"] [ver "OWASP_CRS/4.31.0"] [tag "application-multi"] [tag "language-multi"] [tag "platform-multi"] [tag "attack-protocol"] [tag "paranoia-level/1"] [tag "OWASP_CRS"] [tag "OWASP_CRS/PROTOCOL-ENFORCEMENT"] [tag "capec/1000/210/272"]
+Message: Warning. Unconditional match in SecAction. [file "/opt/pr4-crs/rules/RESPONSE-980-CORRELATION.conf"] [line "99"] [id "980170"] [msg "Anomaly Scores: (Inbound Scores: blocking=3, detection=3, per_pl=3-0-0-0, threshold=5) - (Outbound Scores: blocking=0, detection=0, per_pl=0-0-0-0, threshold=4) - (SQLI=0, XSS=0, RFI=0, LFI=0, RCE=0, PHPI=0, HTTP=0, SESS=0, COMBINED_SCORE=3)"] [ver "OWASP_CRS/4.31.0"] [tag "reporting"] [tag "OWASP_CRS"]
+Apache-Error: [file "apache2_util.c"] [line 275] [level 3] [client 10.0.2.2] ModSecurity: Warning. Pattern match "(?:^([\\\\\\\\d.]+|\\\\\\\\[[\\\\\\\\da-f:]+\\\\\\\\]|[\\\\\\\\da-f:]+)(:[\\\\\\\\d]+)?$)" at REQUEST_HEADERS:Host. [file "/opt/pr4-crs/rules/REQUEST-920-PROTOCOL-ENFORCEMENT.conf"] [line "773"] [id "920350"] [msg "Host header is a numeric IP address"] [data "127.0.0.1:8084"] [severity "WARNING"] [ver "OWASP_CRS/4.31.0"] [tag "application-multi"] [tag "language-multi"] [tag "platform-multi"] [tag "attack-protocol"] [tag "paranoia-level/1"] [tag "OWASP_CRS"] [tag "OWASP_CRS/PROTOCOL-ENFORCEMENT"] [tag "capec/1000/210/272"] [hostname "127.0.0.1"] [uri "/item.php"] [unique_id "ayaJhpjXF5Elauczrc9DEwAAAAA"]
+Apache-Error: [file "apache2_util.c"] [line 275] [level 3] [client 10.0.2.2] ModSecurity: Warning. Unconditional match in SecAction. [file "/opt/pr4-crs/rules/RESPONSE-980-CORRELATION.conf"] [line "99"] [id "980170"] [msg "Anomaly Scores: (Inbound Scores: blocking=3, detection=3, per_pl=3-0-0-0, threshold=5) - (Outbound Scores: blocking=0, detection=0, per_pl=0-0-0-0, threshold=4) - (SQLI=0, XSS=0, RFI=0, LFI=0, RCE=0, PHPI=0, HTTP=0, SESS=0, COMBINED_SCORE=3)"] [ver "OWASP_CRS/4.31.0"] [tag "reporting"] [tag "OWASP_CRS"] [hostname "127.0.0.1"] [uri "/item.php"] [unique_id "ayaJhpjXF5Elauczrc9DEwAAAAA"]
+Apache-Handler: application/x-httpd-php
+Stopwatch: 1797687686882973 4164 (- - -)
+Stopwatch2: 1797687686882973 4164; combined=1950, p1=784, p2=760, p3=74, p4=186, p5=146, sr=0, sw=0, l=0, gc=0
+Response-Body-Transformed: Dechunked
+Producer: ModSecurity for Apache/2.9.7 (http://www.modsecurity.org/); OWASP_CRS/4.31.0.
+Server: Apache/2.4.58 (Ubuntu)
+Engine-Mode: "DETECTION_ONLY"
+
+--0390dd5d-K--
+SecAction "phase:1,auditlog,id:900990,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.crs_setup_version=4310"
+
+SecRule "&TX:inbound_anomaly_score_threshold" "@eq 0" "phase:1,auditlog,id:901100,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.inbound_anomaly_score_threshold=5"
+
+SecRule "&TX:outbound_anomaly_score_threshold" "@eq 0" "phase:1,auditlog,id:901110,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.outbound_anomaly_score_threshold=4"
+
+SecRule "&TX:reporting_level" "@eq 0" "phase:1,auditlog,id:901111,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.reporting_level=4"
+
+SecRule "&TX:early_blocking" "@eq 0" "phase:1,auditlog,id:901115,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.early_blocking=0"
+
+SecRule "&TX:blocking_paranoia_level" "@eq 0" "phase:1,auditlog,id:901120,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_paranoia_level=1"
+
+SecRule "&TX:detection_paranoia_level" "@eq 0" "phase:1,auditlog,id:901125,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.detection_paranoia_level=%{TX.blocking_paranoia_level}"
+
+SecRule "&TX:sampling_percentage" "@eq 0" "phase:1,auditlog,id:901130,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.sampling_percentage=100"
+
+SecRule "&TX:critical_anomaly_score" "@eq 0" "phase:1,auditlog,id:901140,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.critical_anomaly_score=5"
+
+SecRule "&TX:error_anomaly_score" "@eq 0" "phase:1,auditlog,id:901141,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.error_anomaly_score=4"
+
+SecRule "&TX:warning_anomaly_score" "@eq 0" "phase:1,auditlog,id:901142,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.warning_anomaly_score=3"
+
+SecRule "&TX:notice_anomaly_score" "@eq 0" "phase:1,auditlog,id:901143,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.notice_anomaly_score=2"
+
+SecRule "&TX:allowed_methods" "@eq 0" "phase:1,auditlog,id:901160,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:'tx.allowed_methods=|GET| |HEAD| |POST| |OPTIONS|'"
+
+SecRule "&TX:allowed_request_content_type" "@eq 0" "phase:1,auditlog,id:901162,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:'tx.allowed_request_content_type=|application/x-www-form-urlencoded| |multipart/form-data| |text/xml| |application/xml| |application/soap+xml| |application/json|'"
+
+SecRule "&TX:allowed_request_content_type_charset" "@eq 0" "phase:1,auditlog,id:901168,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:'tx.allowed_request_content_type_charset=|utf-8| |iso-8859-1| |iso-8859-15| |windows-1252|'"
+
+SecRule "&TX:allowed_http_versions" "@eq 0" "phase:1,auditlog,id:901163,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:'tx.allowed_http_versions=|HTTP/1.0| |HTTP/1.1| |HTTP/2| |HTTP/2.0| |HTTP/3| |HTTP/3.0|'"
+
+SecRule "&TX:restricted_extensions" "@eq 0" "phase:1,auditlog,id:901164,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:'tx.restricted_extensions=.ani/ .asa/ .asax/ .ascx/ .back/ .backup/ .bak/ .bck/ .bk/ .bkp/ .bat/ .cdx/ .cer/ .cfg/ .cmd/ .cnf/ .com/ .compositefont/ .config/ .conf/ .copy/ .crt/ .cs/ .csproj/ .csr/ .dat/ .db/ .dbf/ .dist/ .dll/ .dos/ .dpkg-dist/ .drv/ .gadget/ .hta/ .htr/ .htw/ .ida/ .idc/ .idq/ .inc/ .inf/ .ini/ .jks/ .jse/ .key/ .licx/ .lnk/ .lock/ .log/ .mdb/ .msc/ .ocx/ .old/ .pass/ .pdb/ .pfx/ .pif/ .pem/ .pol/ .prf/ .printer/ .pwd/ .rdb/ .rdp/ .reg/ .resources/ .resx/ .sav/ .save/ .scr/ .sct/ .sh/ .shs/ .sql/ .sqlite/ .sqlite3/ .swap/ .swo/ .swp/ .sys/ .temp/ .tfstate/ .tlb/ .tmp/ .vb/ .vbe/ .vbs/ .vbproj/ .vsdisco/ .vxd/ .webinfo/ .ws/ .wsc/ .wsf/ .wsh/ .xsd/ .xsx/'"
+
+SecRule "&TX:restricted_headers_basic" "@eq 0" "phase:1,auditlog,id:901165,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:'tx.restricted_headers_basic=/content-encoding/ /proxy/ /lock-token/ /content-range/ /if/ /x-http-method-override/ /x-http-method/ /x-method-override/ /x-middleware-subrequest/ /expect/'"
+
+SecRule "&TX:restricted_headers_extended" "@eq 0" "phase:1,auditlog,id:901171,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.restricted_headers_extended=/accept-charset/"
+
+SecRule "&TX:allow_method_override_parameter" "@eq 0" "phase:1,auditlog,id:901510,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.allow_method_override_parameter=0"
+
+SecRule "&TX:enforce_bodyproc_urlencoded" "@eq 0" "phase:1,auditlog,id:901167,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.enforce_bodyproc_urlencoded=0"
+
+SecRule "&TX:crs_validate_utf8_encoding" "@eq 0" "phase:1,auditlog,id:901169,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.crs_validate_utf8_encoding=1"
+
+SecRule "&TX:crs_skip_response_analysis" "@eq 0" "phase:1,auditlog,id:901170,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.crs_skip_response_analysis=0"
+
+SecAction "phase:1,auditlog,id:901200,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_inbound_anomaly_score=0,setvar:tx.detection_inbound_anomaly_score=0,setvar:tx.inbound_anomaly_score_pl1=0,setvar:tx.inbound_anomaly_score_pl2=0,setvar:tx.inbound_anomaly_score_pl3=0,setvar:tx.inbound_anomaly_score_pl4=0,setvar:tx.sql_injection_score=0,setvar:tx.xss_score=0,setvar:tx.rfi_score=0,setvar:tx.lfi_score=0,setvar:tx.rce_score=0,setvar:tx.php_injection_score=0,setvar:tx.http_violation_score=0,setvar:tx.session_fixation_score=0,setvar:tx.blocking_outbound_anomaly_score=0,setvar:tx.detection_outbound_anomaly_score=0,setvar:tx.outbound_anomaly_score_pl1=0,setvar:tx.outbound_anomaly_score_pl2=0,setvar:tx.outbound_anomaly_score_pl3=0,setvar:tx.outbound_anomaly_score_pl4=0,setvar:tx.anomaly_score=0"
+
+SecRule "REQBODY_PROCESSOR" "!@rx (?:URLENCODED|MULTIPART|XML|JSON)" "phase:1,id:901340,pass,nolog,noauditlog,msg:'Enabling body inspection',tag:OWASP_CRS,ctl:forceRequestBodyVariable=On,ver:OWASP_CRS/4.31.0"
+
+SecRule "TX:sampling_percentage" "@eq 100" "phase:1,auditlog,id:901400,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-SAMPLING"
+
+SecRule "REQUEST_METHOD" "@rx ^.*$" "phase:1,log,auditlog,id:911100,block,capture,t:none,msg:'Method is not allowed by policy',logdata:%{MATCHED_VAR},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-generic,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/METHOD-ENFORCEMENT,tag:capec/1000/210/272/220/274,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.request_method=|%{tx.0}|,chain"
+#SecRule "TX:request_method" "!@within %{tx.allowed_methods}" "t:none,setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:911013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-911-METHOD-ENFORCEMENT"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:913013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-913-SCANNER-DETECTION"
+
+SecRule "REQUEST_METHOD" "@rx ^(?:GET|HEAD)$" "phase:1,log,auditlog,id:920170,block,t:none,msg:'GET or HEAD Request with Body Content',logdata:%{MATCHED_VAR},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,chain"
+#SecRule "REQUEST_HEADERS:Content-Length" "!@rx ^0?$" "t:none,setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_METHOD" "@rx ^(?:GET|HEAD)$" "phase:1,log,auditlog,id:920171,block,t:none,msg:'GET or HEAD Request with Transfer-Encoding',logdata:%{MATCHED_VAR},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,chain"
+#SecRule "&REQUEST_HEADERS:Transfer-Encoding" "!@eq 0" "t:none,setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_PROTOCOL" "!@within HTTP/2 HTTP/2.0 HTTP/3 HTTP/3.0" "phase:1,log,auditlog,id:920180,block,t:none,msg:'POST without Content-Length and Transfer-Encoding headers',logdata:%{MATCHED_VAR},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:WARNING,chain"
+#SecRule "REQUEST_METHOD" "@streq POST" "chain"
+#SecRule "&REQUEST_HEADERS:Content-Length" "@eq 0" "chain"
+#SecRule "&REQUEST_HEADERS:Transfer-Encoding" "@eq 0" "setvar:tx.inbound_anomaly_score_pl1=+%{tx.warning_anomaly_score}"
+
+SecRule "REQUEST_HEADERS:Host" "@rx (?:^([\\d.]+|\\[[\\da-f:]+\\]|[\\da-f:]+)(:[\\d]+)?$)" "phase:1,log,auditlog,id:920350,block,t:none,msg:'Host header is a numeric IP address',logdata:%{MATCHED_VAR},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:WARNING,setvar:tx.inbound_anomaly_score_pl1=+%{tx.warning_anomaly_score}"
+
+SecRule "REQUEST_PROTOCOL" "@rx ^.*$" "phase:1,log,auditlog,id:920430,block,capture,t:none,msg:'HTTP protocol version is not allowed by policy',logdata:%{MATCHED_VAR},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.request_protocol=|%{tx.0}|,chain"
+#SecRule "TX:request_protocol" "!@within %{tx.allowed_http_versions}" "t:none,setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_BASENAME" "@rx \\.([^.]+)$" "phase:1,log,auditlog,id:920440,block,capture,t:none,t:urlDecodeUni,msg:'URL file extension is restricted by policy',logdata:%{TX.0},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.extension=.%{tx.1}/,chain"
+#SecRule "TX:EXTENSION" "@within %{tx.restricted_extensions}" "t:none,t:lowercase,setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_HEADERS_NAMES" "@rx ^.*$" "phase:1,log,auditlog,id:920450,block,capture,t:none,t:lowercase,msg:'HTTP header is restricted by policy (%{MATCHED_VAR})',logdata:'Restricted header detected: %{MATCHED_VAR}',tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.header_name_920450_%{tx.0}=/%{tx.0}/,chain"
+#SecRule "TX:/^header_name_920450_/" "@within %{tx.restricted_headers_basic}" "setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_HEADERS_NAMES" "@rx ^.*$" "phase:1,log,auditlog,id:920450,block,capture,t:none,t:lowercase,msg:'HTTP header is restricted by policy (%{MATCHED_VAR})',logdata:'Restricted header detected: %{MATCHED_VAR}',tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.header_name_920450_%{tx.0}=/%{tx.0}/,chain"
+#SecRule "TX:/^header_name_920450_/" "@within %{tx.restricted_headers_basic}" "setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_HEADERS_NAMES" "@rx ^.*$" "phase:1,log,auditlog,id:920450,block,capture,t:none,t:lowercase,msg:'HTTP header is restricted by policy (%{MATCHED_VAR})',logdata:'Restricted header detected: %{MATCHED_VAR}',tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.header_name_920450_%{tx.0}=/%{tx.0}/,chain"
+#SecRule "TX:/^header_name_920450_/" "@within %{tx.restricted_headers_basic}" "setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_HEADERS_NAMES" "@rx ^.*$" "phase:1,log,auditlog,id:920450,block,capture,t:none,t:lowercase,msg:'HTTP header is restricted by policy (%{MATCHED_VAR})',logdata:'Restricted header detected: %{MATCHED_VAR}',tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.header_name_920450_%{tx.0}=/%{tx.0}/,chain"
+#SecRule "TX:/^header_name_920450_/" "@within %{tx.restricted_headers_basic}" "setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:920013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-920-PROTOCOL-ENFORCEMENT"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:921013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-921-PROTOCOL-ATTACK"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:930013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-930-APPLICATION-ATTACK-LFI"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:931013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-931-APPLICATION-ATTACK-RFI"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:932013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-932-APPLICATION-ATTACK-RCE"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:933013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-933-APPLICATION-ATTACK-PHP"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:934013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-934-APPLICATION-ATTACK-GENERIC"
+
+SecRule "REQUEST_FILENAME" "!@validateByteRange 20,45-47,48-57,65-90,95,97-122" "phase:1,auditlog,id:941010,pass,t:none,nolog,tag:OWASP_CRS,tag:OWASP_CRS/ATTACK-XSS,ctl:ruleRemoveTargetByTag=xss-perf-disable;REQUEST_FILENAME,ver:OWASP_CRS/4.31.0"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:941013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-941-APPLICATION-ATTACK-XSS"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:942013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-942-APPLICATION-ATTACK-SQLI"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:943013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-943-APPLICATION-ATTACK-SESSION-FIXATION"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:944013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-944-APPLICATION-ATTACK-JAVA"
+
+SecRule "TX:BLOCKING_PARANOIA_LEVEL" "@ge 1" "phase:1,auditlog,id:949052,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_inbound_anomaly_score=+%{tx.inbound_anomaly_score_pl1}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@ge 1" "phase:1,auditlog,id:949152,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.detection_inbound_anomaly_score=+%{tx.inbound_anomaly_score_pl1}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:949013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-949-BLOCKING-EVALUATION"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:980013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-980-CORRELATION"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:911014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-911-METHOD-ENFORCEMENT"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:913014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-913-SCANNER-DETECTION"
+
+SecRule "TX:CRS_VALIDATE_UTF8_ENCODING" "@eq 1" "phase:2,log,auditlog,id:920250,block,t:none,msg:'UTF8 Encoding Abuse Attack Attempt',logdata:%{MATCHED_VAR},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/255/153/267,ver:OWASP_CRS/4.31.0,severity:WARNING,chain"
+#SecRule "REQUEST_FILENAME|ARGS|ARGS_NAMES" "@validateUtf8Encoding " "setvar:tx.inbound_anomaly_score_pl1=+%{tx.warning_anomaly_score}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:920014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-920-PROTOCOL-ENFORCEMENT"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:921014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-921-PROTOCOL-ATTACK"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:930014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-930-APPLICATION-ATTACK-LFI"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:931014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-931-APPLICATION-ATTACK-RFI"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:932014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-932-APPLICATION-ATTACK-RCE"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:933014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-933-APPLICATION-ATTACK-PHP"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:934014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-934-APPLICATION-ATTACK-GENERIC"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:941014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-941-APPLICATION-ATTACK-XSS"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:942014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-942-APPLICATION-ATTACK-SQLI"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:943014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-943-APPLICATION-ATTACK-SESSION-FIXATION"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:944014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-944-APPLICATION-ATTACK-JAVA"
+
+SecAction "phase:2,auditlog,id:949059,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_inbound_anomaly_score=0"
+
+SecAction "phase:2,auditlog,id:949159,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.detection_inbound_anomaly_score=0"
+
+SecRule "TX:BLOCKING_PARANOIA_LEVEL" "@ge 1" "phase:2,auditlog,id:949060,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_inbound_anomaly_score=+%{tx.inbound_anomaly_score_pl1}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@ge 1" "phase:2,auditlog,id:949160,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.detection_inbound_anomaly_score=+%{tx.inbound_anomaly_score_pl1}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:949014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-949-BLOCKING-EVALUATION"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:980014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-980-CORRELATION"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:950013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-950-DATA-LEAKAGES"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:951013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-951-DATA-LEAKAGES-SQL"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:952013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-952-DATA-LEAKAGES-JAVA"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:953013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-953-DATA-LEAKAGES-PHP"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:954013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-954-DATA-LEAKAGES-IIS"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:955013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-955-WEB-SHELLS"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:956013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-956-DATA-LEAKAGES-RUBY"
+
+SecRule "TX:BLOCKING_PARANOIA_LEVEL" "@ge 1" "phase:3,auditlog,id:959052,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_outbound_anomaly_score=+%{tx.outbound_anomaly_score_pl1}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@ge 1" "phase:3,auditlog,id:959152,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.detection_outbound_anomaly_score=+%{tx.outbound_anomaly_score_pl1}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:959013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-959-BLOCKING-EVALUATION"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:950014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-950-DATA-LEAKAGES"
+
+SecRule "RESPONSE_BODY" "!@pmFromFile sql-errors.data" "phase:4,auditlog,id:951100,t:none,nolog,tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-disclosure,tag:OWASP_CRS,tag:OWASP_CRS/DATA-LEAKAGES-SQL,tag:capec/1000/118/116/54,ver:OWASP_CRS/4.31.0,skipAfter:END-SQL-ERROR-MATCH-PL1"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:951014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-951-DATA-LEAKAGES-SQL"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:952014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-952-DATA-LEAKAGES-JAVA"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:953014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-953-DATA-LEAKAGES-PHP"
+
+SecRule "RESPONSE_STATUS" "!@rx ^404$" "phase:4,log,auditlog,id:954130,block,capture,t:none,msg:'IIS Information Leakage',logdata:'Matched Data: %{TX.0} found within %{MATCHED_VAR_NAME}',tag:application-multi,tag:language-multi,tag:platform-iis,tag:platform-windows,tag:attack-disclosure,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/DATA-LEAKAGES-IIS,tag:capec/1000/118/116,ver:OWASP_CRS/4.31.0,severity:ERROR,chain"
+#SecRule "RESPONSE_BODY" "@rx \\bServer Error in.{0,50}?\\bApplication\\b" "capture,t:none,setvar:tx.outbound_anomaly_score_pl1=+%{tx.error_anomaly_score}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:954014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-954-DATA-LEAKAGES-IIS"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:955014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-955-WEB-SHELLS"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:956014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-956-DATA-LEAKAGES-RUBY"
+
+SecAction "phase:4,auditlog,id:959059,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_outbound_anomaly_score=0"
+
+SecAction "phase:4,auditlog,id:959159,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.detection_outbound_anomaly_score=0"
+
+SecRule "TX:BLOCKING_PARANOIA_LEVEL" "@ge 1" "phase:4,auditlog,id:959060,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_outbound_anomaly_score=+%{tx.outbound_anomaly_score_pl1}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@ge 1" "phase:4,auditlog,id:959160,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.detection_outbound_anomaly_score=+%{tx.outbound_anomaly_score_pl1}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:959014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-959-BLOCKING-EVALUATION"
+
+SecAction "phase:5,id:980099,pass,t:none,nolog,noauditlog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_anomaly_score=%{tx.blocking_inbound_anomaly_score},setvar:tx.blocking_anomaly_score=+%{tx.blocking_outbound_anomaly_score},setvar:tx.detection_anomaly_score=%{tx.detection_inbound_anomaly_score},setvar:tx.detection_anomaly_score=+%{tx.detection_outbound_anomaly_score},setvar:tx.anomaly_score=%{tx.blocking_inbound_anomaly_score},setvar:tx.anomaly_score=+%{tx.blocking_outbound_anomaly_score}"
+
+SecRule "TX:BLOCKING_ANOMALY_SCORE" "@gt 0" "phase:5,auditlog,id:980050,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:LOG-REPORTING"
+
+SecAction "phase:5,log,id:980170,pass,t:none,noauditlog,msg:'Anomaly Scores: (Inbound Scores: blocking=%{tx.blocking_inbound_anomaly_score}, detection=%{tx.detection_inbound_anomaly_score}, per_pl=%{tx.inbound_anomaly_score_pl1}-%{tx.inbound_anomaly_score_pl2}-%{tx.inbound_anomaly_score_pl3}-%{tx.inbound_anomaly_score_pl4}, threshold=%{tx.inbound_anomaly_score_threshold}) - (Outbound Scores: blocking=%{tx.blocking_outbound_anomaly_score}, detection=%{tx.detection_outbound_anomaly_score}, per_pl=%{tx.outbound_anomaly_score_pl1}-%{tx.outbound_anomaly_score_pl2}-%{tx.outbound_anomaly_score_pl3}-%{tx.outbound_anomaly_score_pl4}, threshold=%{tx.outbound_anomaly_score_threshold}) - (SQLI=%{tx.sql_injection_score}, XSS=%{tx.xss_score}, RFI=%{tx.rfi_score}, LFI=%{tx.lfi_score}, RCE=%{tx.rce_score}, PHPI=%{tx.php_injection_score}, HTTP=%{tx.http_violation_score}, SESS=%{tx.session_fixation_score}, COMBINED_SCORE=%{tx.anomaly_score})',tag:reporting,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0"
+
+
+--0390dd5d-Z--
+
+--0390dd5d-A--
+[19/Dec/2026:13:41:26.896551 +0000] ayaJhl870klx0nBY6OmgnwAAAAE 10.0.2.2 38516 10.0.2.15 80
+--0390dd5d-B--
+GET /item.php?id=3%20OR%201=1 HTTP/1.1
+Host: 127.0.0.1:8084
+User-Agent: curl/8.5.0
+Accept: */*
+X-PR4-Case: detection-sqli
+
+--0390dd5d-F--
+HTTP/1.1 200 OK
+Content-Length: 8
+Content-Type: text/html; charset=UTF-8
+
+--0390dd5d-E--
+3 OR 1=1
+--0390dd5d-H--
+Message: Warning. Pattern match "(?:^([\\d.]+|\\[[\\da-f:]+\\]|[\\da-f:]+)(:[\\d]+)?$)" at REQUEST_HEADERS:Host. [file "/opt/pr4-crs/rules/REQUEST-920-PROTOCOL-ENFORCEMENT.conf"] [line "773"] [id "920350"] [msg "Host header is a numeric IP address"] [data "127.0.0.1:8084"] [severity "WARNING"] [ver "OWASP_CRS/4.31.0"] [tag "application-multi"] [tag "language-multi"] [tag "platform-multi"] [tag "attack-protocol"] [tag "paranoia-level/1"] [tag "OWASP_CRS"] [tag "OWASP_CRS/PROTOCOL-ENFORCEMENT"] [tag "capec/1000/210/272"]
+Message: Warning. detected SQLi using libinjection with fingerprint '1&1' [file "/opt/pr4-crs/rules/REQUEST-942-APPLICATION-ATTACK-SQLI.conf"] [line "66"] [id "942100"] [msg "SQL Injection Attack Detected via libinjection"] [data "Matched Data: 1&1 found within ARGS:id: 3 OR 1=1"] [severity "CRITICAL"] [ver "OWASP_CRS/4.31.0"] [tag "application-multi"] [tag "language-multi"] [tag "platform-multi"] [tag "attack-sqli"] [tag "paranoia-level/1"] [tag "OWASP_CRS"] [tag "OWASP_CRS/ATTACK-SQLI"] [tag "capec/1000/152/248/66"]
+Message: Warning. Operator GE matched 5 at TX:blocking_inbound_anomaly_score. [file "/opt/pr4-crs/rules/REQUEST-949-BLOCKING-EVALUATION.conf"] [line "233"] [id "949110"] [msg "Inbound Anomaly Score Exceeded (Total Score: 8)"] [ver "OWASP_CRS/4.31.0"] [tag "anomaly-evaluation"] [tag "OWASP_CRS"]
+Message: Warning. Unconditional match in SecAction. [file "/opt/pr4-crs/rules/RESPONSE-980-CORRELATION.conf"] [line "99"] [id "980170"] [msg "Anomaly Scores: (Inbound Scores: blocking=8, detection=8, per_pl=8-0-0-0, threshold=5) - (Outbound Scores: blocking=0, detection=0, per_pl=0-0-0-0, threshold=4) - (SQLI=5, XSS=0, RFI=0, LFI=0, RCE=0, PHPI=0, HTTP=0, SESS=0, COMBINED_SCORE=8)"] [ver "OWASP_CRS/4.31.0"] [tag "reporting"] [tag "OWASP_CRS"]
+Apache-Error: [file "apache2_util.c"] [line 275] [level 3] [client 10.0.2.2] ModSecurity: Warning. Pattern match "(?:^([\\\\\\\\d.]+|\\\\\\\\[[\\\\\\\\da-f:]+\\\\\\\\]|[\\\\\\\\da-f:]+)(:[\\\\\\\\d]+)?$)" at REQUEST_HEADERS:Host. [file "/opt/pr4-crs/rules/REQUEST-920-PROTOCOL-ENFORCEMENT.conf"] [line "773"] [id "920350"] [msg "Host header is a numeric IP address"] [data "127.0.0.1:8084"] [severity "WARNING"] [ver "OWASP_CRS/4.31.0"] [tag "application-multi"] [tag "language-multi"] [tag "platform-multi"] [tag "attack-protocol"] [tag "paranoia-level/1"] [tag "OWASP_CRS"] [tag "OWASP_CRS/PROTOCOL-ENFORCEMENT"] [tag "capec/1000/210/272"] [hostname "127.0.0.1"] [uri "/item.php"] [unique_id "ayaJhl870klx0nBY6OmgnwAAAAE"]
+Apache-Error: [file "apache2_util.c"] [line 275] [level 3] [client 10.0.2.2] ModSecurity: Warning. detected SQLi using libinjection with fingerprint '1&1' [file "/opt/pr4-crs/rules/REQUEST-942-APPLICATION-ATTACK-SQLI.conf"] [line "66"] [id "942100"] [msg "SQL Injection Attack Detected via libinjection"] [data "Matched Data: 1&1 found within ARGS:id: 3 OR 1=1"] [severity "CRITICAL"] [ver "OWASP_CRS/4.31.0"] [tag "application-multi"] [tag "language-multi"] [tag "platform-multi"] [tag "attack-sqli"] [tag "paranoia-level/1"] [tag "OWASP_CRS"] [tag "OWASP_CRS/ATTACK-SQLI"] [tag "capec/1000/152/248/66"] [hostname "127.0.0.1"] [uri "/item.php"] [unique_id "ayaJhl870klx0nBY6OmgnwAAAAE"]
+Apache-Error: [file "apache2_util.c"] [line 275] [level 3] [client 10.0.2.2] ModSecurity: Warning. Operator GE matched 5 at TX:blocking_inbound_anomaly_score. [file "/opt/pr4-crs/rules/REQUEST-949-BLOCKING-EVALUATION.conf"] [line "233"] [id "949110"] [msg "Inbound Anomaly Score Exceeded (Total Score: 8)"] [ver "OWASP_CRS/4.31.0"] [tag "anomaly-evaluation"] [tag "OWASP_CRS"] [hostname "127.0.0.1"] [uri "/item.php"] [unique_id "ayaJhl870klx0nBY6OmgnwAAAAE"]
+Apache-Error: [file "apache2_util.c"] [line 275] [level 3] [client 10.0.2.2] ModSecurity: Warning. Unconditional match in SecAction. [file "/opt/pr4-crs/rules/RESPONSE-980-CORRELATION.conf"] [line "99"] [id "980170"] [msg "Anomaly Scores: (Inbound Scores: blocking=8, detection=8, per_pl=8-0-0-0, threshold=5) - (Outbound Scores: blocking=0, detection=0, per_pl=0-0-0-0, threshold=4) - (SQLI=5, XSS=0, RFI=0, LFI=0, RCE=0, PHPI=0, HTTP=0, SESS=0, COMBINED_SCORE=8)"] [ver "OWASP_CRS/4.31.0"] [tag "reporting"] [tag "OWASP_CRS"] [hostname "127.0.0.1"] [uri "/item.php"] [unique_id "ayaJhl870klx0nBY6OmgnwAAAAE"]
+Apache-Handler: application/x-httpd-php
+Stopwatch: 1797687686893678 2888 (- - -)
+Stopwatch2: 1797687686893678 2888; combined=1930, p1=773, p2=798, p3=68, p4=177, p5=113, sr=0, sw=1, l=0, gc=0
+Response-Body-Transformed: Dechunked
+Producer: ModSecurity for Apache/2.9.7 (http://www.modsecurity.org/); OWASP_CRS/4.31.0.
+Server: Apache/2.4.58 (Ubuntu)
+Engine-Mode: "DETECTION_ONLY"
+
+--0390dd5d-K--
+SecAction "phase:1,auditlog,id:900990,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.crs_setup_version=4310"
+
+SecRule "&TX:inbound_anomaly_score_threshold" "@eq 0" "phase:1,auditlog,id:901100,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.inbound_anomaly_score_threshold=5"
+
+SecRule "&TX:outbound_anomaly_score_threshold" "@eq 0" "phase:1,auditlog,id:901110,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.outbound_anomaly_score_threshold=4"
+
+SecRule "&TX:reporting_level" "@eq 0" "phase:1,auditlog,id:901111,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.reporting_level=4"
+
+SecRule "&TX:early_blocking" "@eq 0" "phase:1,auditlog,id:901115,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.early_blocking=0"
+
+SecRule "&TX:blocking_paranoia_level" "@eq 0" "phase:1,auditlog,id:901120,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_paranoia_level=1"
+
+SecRule "&TX:detection_paranoia_level" "@eq 0" "phase:1,auditlog,id:901125,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.detection_paranoia_level=%{TX.blocking_paranoia_level}"
+
+SecRule "&TX:sampling_percentage" "@eq 0" "phase:1,auditlog,id:901130,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.sampling_percentage=100"
+
+SecRule "&TX:critical_anomaly_score" "@eq 0" "phase:1,auditlog,id:901140,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.critical_anomaly_score=5"
+
+SecRule "&TX:error_anomaly_score" "@eq 0" "phase:1,auditlog,id:901141,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.error_anomaly_score=4"
+
+SecRule "&TX:warning_anomaly_score" "@eq 0" "phase:1,auditlog,id:901142,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.warning_anomaly_score=3"
+
+SecRule "&TX:notice_anomaly_score" "@eq 0" "phase:1,auditlog,id:901143,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.notice_anomaly_score=2"
+
+SecRule "&TX:allowed_methods" "@eq 0" "phase:1,auditlog,id:901160,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:'tx.allowed_methods=|GET| |HEAD| |POST| |OPTIONS|'"
+
+SecRule "&TX:allowed_request_content_type" "@eq 0" "phase:1,auditlog,id:901162,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:'tx.allowed_request_content_type=|application/x-www-form-urlencoded| |multipart/form-data| |text/xml| |application/xml| |application/soap+xml| |application/json|'"
+
+SecRule "&TX:allowed_request_content_type_charset" "@eq 0" "phase:1,auditlog,id:901168,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:'tx.allowed_request_content_type_charset=|utf-8| |iso-8859-1| |iso-8859-15| |windows-1252|'"
+
+SecRule "&TX:allowed_http_versions" "@eq 0" "phase:1,auditlog,id:901163,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:'tx.allowed_http_versions=|HTTP/1.0| |HTTP/1.1| |HTTP/2| |HTTP/2.0| |HTTP/3| |HTTP/3.0|'"
+
+SecRule "&TX:restricted_extensions" "@eq 0" "phase:1,auditlog,id:901164,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:'tx.restricted_extensions=.ani/ .asa/ .asax/ .ascx/ .back/ .backup/ .bak/ .bck/ .bk/ .bkp/ .bat/ .cdx/ .cer/ .cfg/ .cmd/ .cnf/ .com/ .compositefont/ .config/ .conf/ .copy/ .crt/ .cs/ .csproj/ .csr/ .dat/ .db/ .dbf/ .dist/ .dll/ .dos/ .dpkg-dist/ .drv/ .gadget/ .hta/ .htr/ .htw/ .ida/ .idc/ .idq/ .inc/ .inf/ .ini/ .jks/ .jse/ .key/ .licx/ .lnk/ .lock/ .log/ .mdb/ .msc/ .ocx/ .old/ .pass/ .pdb/ .pfx/ .pif/ .pem/ .pol/ .prf/ .printer/ .pwd/ .rdb/ .rdp/ .reg/ .resources/ .resx/ .sav/ .save/ .scr/ .sct/ .sh/ .shs/ .sql/ .sqlite/ .sqlite3/ .swap/ .swo/ .swp/ .sys/ .temp/ .tfstate/ .tlb/ .tmp/ .vb/ .vbe/ .vbs/ .vbproj/ .vsdisco/ .vxd/ .webinfo/ .ws/ .wsc/ .wsf/ .wsh/ .xsd/ .xsx/'"
+
+SecRule "&TX:restricted_headers_basic" "@eq 0" "phase:1,auditlog,id:901165,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:'tx.restricted_headers_basic=/content-encoding/ /proxy/ /lock-token/ /content-range/ /if/ /x-http-method-override/ /x-http-method/ /x-method-override/ /x-middleware-subrequest/ /expect/'"
+
+SecRule "&TX:restricted_headers_extended" "@eq 0" "phase:1,auditlog,id:901171,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.restricted_headers_extended=/accept-charset/"
+
+SecRule "&TX:allow_method_override_parameter" "@eq 0" "phase:1,auditlog,id:901510,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.allow_method_override_parameter=0"
+
+SecRule "&TX:enforce_bodyproc_urlencoded" "@eq 0" "phase:1,auditlog,id:901167,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.enforce_bodyproc_urlencoded=0"
+
+SecRule "&TX:crs_validate_utf8_encoding" "@eq 0" "phase:1,auditlog,id:901169,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.crs_validate_utf8_encoding=1"
+
+SecRule "&TX:crs_skip_response_analysis" "@eq 0" "phase:1,auditlog,id:901170,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.crs_skip_response_analysis=0"
+
+SecAction "phase:1,auditlog,id:901200,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_inbound_anomaly_score=0,setvar:tx.detection_inbound_anomaly_score=0,setvar:tx.inbound_anomaly_score_pl1=0,setvar:tx.inbound_anomaly_score_pl2=0,setvar:tx.inbound_anomaly_score_pl3=0,setvar:tx.inbound_anomaly_score_pl4=0,setvar:tx.sql_injection_score=0,setvar:tx.xss_score=0,setvar:tx.rfi_score=0,setvar:tx.lfi_score=0,setvar:tx.rce_score=0,setvar:tx.php_injection_score=0,setvar:tx.http_violation_score=0,setvar:tx.session_fixation_score=0,setvar:tx.blocking_outbound_anomaly_score=0,setvar:tx.detection_outbound_anomaly_score=0,setvar:tx.outbound_anomaly_score_pl1=0,setvar:tx.outbound_anomaly_score_pl2=0,setvar:tx.outbound_anomaly_score_pl3=0,setvar:tx.outbound_anomaly_score_pl4=0,setvar:tx.anomaly_score=0"
+
+SecRule "REQBODY_PROCESSOR" "!@rx (?:URLENCODED|MULTIPART|XML|JSON)" "phase:1,id:901340,pass,nolog,noauditlog,msg:'Enabling body inspection',tag:OWASP_CRS,ctl:forceRequestBodyVariable=On,ver:OWASP_CRS/4.31.0"
+
+SecRule "TX:sampling_percentage" "@eq 100" "phase:1,auditlog,id:901400,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-SAMPLING"
+
+SecRule "REQUEST_METHOD" "@rx ^.*$" "phase:1,log,auditlog,id:911100,block,capture,t:none,msg:'Method is not allowed by policy',logdata:%{MATCHED_VAR},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-generic,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/METHOD-ENFORCEMENT,tag:capec/1000/210/272/220/274,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.request_method=|%{tx.0}|,chain"
+#SecRule "TX:request_method" "!@within %{tx.allowed_methods}" "t:none,setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:911013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-911-METHOD-ENFORCEMENT"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:913013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-913-SCANNER-DETECTION"
+
+SecRule "REQUEST_METHOD" "@rx ^(?:GET|HEAD)$" "phase:1,log,auditlog,id:920170,block,t:none,msg:'GET or HEAD Request with Body Content',logdata:%{MATCHED_VAR},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,chain"
+#SecRule "REQUEST_HEADERS:Content-Length" "!@rx ^0?$" "t:none,setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_METHOD" "@rx ^(?:GET|HEAD)$" "phase:1,log,auditlog,id:920171,block,t:none,msg:'GET or HEAD Request with Transfer-Encoding',logdata:%{MATCHED_VAR},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,chain"
+#SecRule "&REQUEST_HEADERS:Transfer-Encoding" "!@eq 0" "t:none,setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_PROTOCOL" "!@within HTTP/2 HTTP/2.0 HTTP/3 HTTP/3.0" "phase:1,log,auditlog,id:920180,block,t:none,msg:'POST without Content-Length and Transfer-Encoding headers',logdata:%{MATCHED_VAR},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:WARNING,chain"
+#SecRule "REQUEST_METHOD" "@streq POST" "chain"
+#SecRule "&REQUEST_HEADERS:Content-Length" "@eq 0" "chain"
+#SecRule "&REQUEST_HEADERS:Transfer-Encoding" "@eq 0" "setvar:tx.inbound_anomaly_score_pl1=+%{tx.warning_anomaly_score}"
+
+SecRule "REQUEST_HEADERS:Host" "@rx (?:^([\\d.]+|\\[[\\da-f:]+\\]|[\\da-f:]+)(:[\\d]+)?$)" "phase:1,log,auditlog,id:920350,block,t:none,msg:'Host header is a numeric IP address',logdata:%{MATCHED_VAR},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:WARNING,setvar:tx.inbound_anomaly_score_pl1=+%{tx.warning_anomaly_score}"
+
+SecRule "REQUEST_PROTOCOL" "@rx ^.*$" "phase:1,log,auditlog,id:920430,block,capture,t:none,msg:'HTTP protocol version is not allowed by policy',logdata:%{MATCHED_VAR},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.request_protocol=|%{tx.0}|,chain"
+#SecRule "TX:request_protocol" "!@within %{tx.allowed_http_versions}" "t:none,setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_BASENAME" "@rx \\.([^.]+)$" "phase:1,log,auditlog,id:920440,block,capture,t:none,t:urlDecodeUni,msg:'URL file extension is restricted by policy',logdata:%{TX.0},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.extension=.%{tx.1}/,chain"
+#SecRule "TX:EXTENSION" "@within %{tx.restricted_extensions}" "t:none,t:lowercase,setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_HEADERS_NAMES" "@rx ^.*$" "phase:1,log,auditlog,id:920450,block,capture,t:none,t:lowercase,msg:'HTTP header is restricted by policy (%{MATCHED_VAR})',logdata:'Restricted header detected: %{MATCHED_VAR}',tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.header_name_920450_%{tx.0}=/%{tx.0}/,chain"
+#SecRule "TX:/^header_name_920450_/" "@within %{tx.restricted_headers_basic}" "setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_HEADERS_NAMES" "@rx ^.*$" "phase:1,log,auditlog,id:920450,block,capture,t:none,t:lowercase,msg:'HTTP header is restricted by policy (%{MATCHED_VAR})',logdata:'Restricted header detected: %{MATCHED_VAR}',tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.header_name_920450_%{tx.0}=/%{tx.0}/,chain"
+#SecRule "TX:/^header_name_920450_/" "@within %{tx.restricted_headers_basic}" "setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_HEADERS_NAMES" "@rx ^.*$" "phase:1,log,auditlog,id:920450,block,capture,t:none,t:lowercase,msg:'HTTP header is restricted by policy (%{MATCHED_VAR})',logdata:'Restricted header detected: %{MATCHED_VAR}',tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.header_name_920450_%{tx.0}=/%{tx.0}/,chain"
+#SecRule "TX:/^header_name_920450_/" "@within %{tx.restricted_headers_basic}" "setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_HEADERS_NAMES" "@rx ^.*$" "phase:1,log,auditlog,id:920450,block,capture,t:none,t:lowercase,msg:'HTTP header is restricted by policy (%{MATCHED_VAR})',logdata:'Restricted header detected: %{MATCHED_VAR}',tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.header_name_920450_%{tx.0}=/%{tx.0}/,chain"
+#SecRule "TX:/^header_name_920450_/" "@within %{tx.restricted_headers_basic}" "setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:920013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-920-PROTOCOL-ENFORCEMENT"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:921013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-921-PROTOCOL-ATTACK"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:930013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-930-APPLICATION-ATTACK-LFI"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:931013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-931-APPLICATION-ATTACK-RFI"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:932013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-932-APPLICATION-ATTACK-RCE"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:933013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-933-APPLICATION-ATTACK-PHP"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:934013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-934-APPLICATION-ATTACK-GENERIC"
+
+SecRule "REQUEST_FILENAME" "!@validateByteRange 20,45-47,48-57,65-90,95,97-122" "phase:1,auditlog,id:941010,pass,t:none,nolog,tag:OWASP_CRS,tag:OWASP_CRS/ATTACK-XSS,ctl:ruleRemoveTargetByTag=xss-perf-disable;REQUEST_FILENAME,ver:OWASP_CRS/4.31.0"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:941013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-941-APPLICATION-ATTACK-XSS"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:942013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-942-APPLICATION-ATTACK-SQLI"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:943013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-943-APPLICATION-ATTACK-SESSION-FIXATION"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:944013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-944-APPLICATION-ATTACK-JAVA"
+
+SecRule "TX:BLOCKING_PARANOIA_LEVEL" "@ge 1" "phase:1,auditlog,id:949052,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_inbound_anomaly_score=+%{tx.inbound_anomaly_score_pl1}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@ge 1" "phase:1,auditlog,id:949152,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.detection_inbound_anomaly_score=+%{tx.inbound_anomaly_score_pl1}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:949013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-949-BLOCKING-EVALUATION"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:980013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-980-CORRELATION"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:911014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-911-METHOD-ENFORCEMENT"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:913014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-913-SCANNER-DETECTION"
+
+SecRule "TX:CRS_VALIDATE_UTF8_ENCODING" "@eq 1" "phase:2,log,auditlog,id:920250,block,t:none,msg:'UTF8 Encoding Abuse Attack Attempt',logdata:%{MATCHED_VAR},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/255/153/267,ver:OWASP_CRS/4.31.0,severity:WARNING,chain"
+#SecRule "REQUEST_FILENAME|ARGS|ARGS_NAMES" "@validateUtf8Encoding " "setvar:tx.inbound_anomaly_score_pl1=+%{tx.warning_anomaly_score}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:920014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-920-PROTOCOL-ENFORCEMENT"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:921014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-921-PROTOCOL-ATTACK"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:930014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-930-APPLICATION-ATTACK-LFI"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:931014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-931-APPLICATION-ATTACK-RFI"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:932014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-932-APPLICATION-ATTACK-RCE"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:933014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-933-APPLICATION-ATTACK-PHP"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:934014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-934-APPLICATION-ATTACK-GENERIC"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:941014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-941-APPLICATION-ATTACK-XSS"
+
+SecRule "REQUEST_COOKIES|REQUEST_COOKIES_NAMES|REQUEST_HEADERS:User-Agent|REQUEST_HEADERS:Referer|ARGS_NAMES|ARGS|XML:/*|XML://@*" "@detectSQLi " "phase:2,log,auditlog,id:942100,block,capture,t:none,t:utf8toUnicode,t:urlDecodeUni,t:removeNulls,msg:'SQL Injection Attack Detected via libinjection',logdata:'Matched Data: %{TX.0} found within %{MATCHED_VAR_NAME}: %{MATCHED_VAR}',tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-sqli,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/ATTACK-SQLI,tag:capec/1000/152/248/66,ver:OWASP_CRS/4.31.0,severity:CRITICAL,multiMatch,setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score},setvar:tx.sql_injection_score=+%{tx.critical_anomaly_score}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:942014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-942-APPLICATION-ATTACK-SQLI"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:943014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-943-APPLICATION-ATTACK-SESSION-FIXATION"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:944014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-944-APPLICATION-ATTACK-JAVA"
+
+SecAction "phase:2,auditlog,id:949059,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_inbound_anomaly_score=0"
+
+SecAction "phase:2,auditlog,id:949159,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.detection_inbound_anomaly_score=0"
+
+SecRule "TX:BLOCKING_PARANOIA_LEVEL" "@ge 1" "phase:2,auditlog,id:949060,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_inbound_anomaly_score=+%{tx.inbound_anomaly_score_pl1}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@ge 1" "phase:2,auditlog,id:949160,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.detection_inbound_anomaly_score=+%{tx.inbound_anomaly_score_pl1}"
+
+SecRule "TX:BLOCKING_INBOUND_ANOMALY_SCORE" "@ge %{tx.inbound_anomaly_score_threshold}" "phase:2,log,auditlog,id:949110,deny,t:none,msg:'Inbound Anomaly Score Exceeded (Total Score: %{TX.BLOCKING_INBOUND_ANOMALY_SCORE})',tag:anomaly-evaluation,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:949014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-949-BLOCKING-EVALUATION"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:980014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-980-CORRELATION"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:950013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-950-DATA-LEAKAGES"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:951013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-951-DATA-LEAKAGES-SQL"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:952013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-952-DATA-LEAKAGES-JAVA"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:953013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-953-DATA-LEAKAGES-PHP"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:954013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-954-DATA-LEAKAGES-IIS"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:955013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-955-WEB-SHELLS"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:956013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-956-DATA-LEAKAGES-RUBY"
+
+SecRule "TX:BLOCKING_PARANOIA_LEVEL" "@ge 1" "phase:3,auditlog,id:959052,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_outbound_anomaly_score=+%{tx.outbound_anomaly_score_pl1}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@ge 1" "phase:3,auditlog,id:959152,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.detection_outbound_anomaly_score=+%{tx.outbound_anomaly_score_pl1}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:959013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-959-BLOCKING-EVALUATION"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:950014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-950-DATA-LEAKAGES"
+
+SecRule "RESPONSE_BODY" "!@pmFromFile sql-errors.data" "phase:4,auditlog,id:951100,t:none,nolog,tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-disclosure,tag:OWASP_CRS,tag:OWASP_CRS/DATA-LEAKAGES-SQL,tag:capec/1000/118/116/54,ver:OWASP_CRS/4.31.0,skipAfter:END-SQL-ERROR-MATCH-PL1"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:951014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-951-DATA-LEAKAGES-SQL"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:952014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-952-DATA-LEAKAGES-JAVA"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:953014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-953-DATA-LEAKAGES-PHP"
+
+SecRule "RESPONSE_STATUS" "!@rx ^404$" "phase:4,log,auditlog,id:954130,block,capture,t:none,msg:'IIS Information Leakage',logdata:'Matched Data: %{TX.0} found within %{MATCHED_VAR_NAME}',tag:application-multi,tag:language-multi,tag:platform-iis,tag:platform-windows,tag:attack-disclosure,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/DATA-LEAKAGES-IIS,tag:capec/1000/118/116,ver:OWASP_CRS/4.31.0,severity:ERROR,chain"
+#SecRule "RESPONSE_BODY" "@rx \\bServer Error in.{0,50}?\\bApplication\\b" "capture,t:none,setvar:tx.outbound_anomaly_score_pl1=+%{tx.error_anomaly_score}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:954014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-954-DATA-LEAKAGES-IIS"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:955014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-955-WEB-SHELLS"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:956014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-956-DATA-LEAKAGES-RUBY"
+
+SecAction "phase:4,auditlog,id:959059,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_outbound_anomaly_score=0"
+
+SecAction "phase:4,auditlog,id:959159,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.detection_outbound_anomaly_score=0"
+
+SecRule "TX:BLOCKING_PARANOIA_LEVEL" "@ge 1" "phase:4,auditlog,id:959060,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_outbound_anomaly_score=+%{tx.outbound_anomaly_score_pl1}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@ge 1" "phase:4,auditlog,id:959160,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.detection_outbound_anomaly_score=+%{tx.outbound_anomaly_score_pl1}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:959014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-959-BLOCKING-EVALUATION"
+
+SecAction "phase:5,id:980099,pass,t:none,nolog,noauditlog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_anomaly_score=%{tx.blocking_inbound_anomaly_score},setvar:tx.blocking_anomaly_score=+%{tx.blocking_outbound_anomaly_score},setvar:tx.detection_anomaly_score=%{tx.detection_inbound_anomaly_score},setvar:tx.detection_anomaly_score=+%{tx.detection_outbound_anomaly_score},setvar:tx.anomaly_score=%{tx.blocking_inbound_anomaly_score},setvar:tx.anomaly_score=+%{tx.blocking_outbound_anomaly_score}"
+
+SecRule "TX:BLOCKING_INBOUND_ANOMALY_SCORE" "@ge %{tx.inbound_anomaly_score_threshold}" "phase:5,auditlog,id:980044,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:LOG-REPORTING"
+
+SecAction "phase:5,log,id:980170,pass,t:none,noauditlog,msg:'Anomaly Scores: (Inbound Scores: blocking=%{tx.blocking_inbound_anomaly_score}, detection=%{tx.detection_inbound_anomaly_score}, per_pl=%{tx.inbound_anomaly_score_pl1}-%{tx.inbound_anomaly_score_pl2}-%{tx.inbound_anomaly_score_pl3}-%{tx.inbound_anomaly_score_pl4}, threshold=%{tx.inbound_anomaly_score_threshold}) - (Outbound Scores: blocking=%{tx.blocking_outbound_anomaly_score}, detection=%{tx.detection_outbound_anomaly_score}, per_pl=%{tx.outbound_anomaly_score_pl1}-%{tx.outbound_anomaly_score_pl2}-%{tx.outbound_anomaly_score_pl3}-%{tx.outbound_anomaly_score_pl4}, threshold=%{tx.outbound_anomaly_score_threshold}) - (SQLI=%{tx.sql_injection_score}, XSS=%{tx.xss_score}, RFI=%{tx.rfi_score}, LFI=%{tx.lfi_score}, RCE=%{tx.rce_score}, PHPI=%{tx.php_injection_score}, HTTP=%{tx.http_violation_score}, SESS=%{tx.session_fixation_score}, COMBINED_SCORE=%{tx.anomaly_score})',tag:reporting,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0"
+
+
+--0390dd5d-Z--
+
+--0390dd5d-A--
+[19/Dec/2026:13:41:26.905874 +0000] ayaJhrafgy1yv4bzUfdzqgAAAAI 10.0.2.2 38532 10.0.2.15 80
+--0390dd5d-B--
+GET /item.php?id=%3Cscript%3Ealert(1)%3C/script%3E HTTP/1.1
+Host: 127.0.0.1:8084
+User-Agent: curl/8.5.0
+Accept: */*
+X-PR4-Case: detection-xss
+
+--0390dd5d-F--
+HTTP/1.1 200 OK
+Content-Length: 37
+Content-Type: text/html; charset=UTF-8
+
+--0390dd5d-E--
+&lt;script&gt;alert(1)&lt;/script&gt;
+--0390dd5d-H--
+Message: Warning. Pattern match "(?:^([\\d.]+|\\[[\\da-f:]+\\]|[\\da-f:]+)(:[\\d]+)?$)" at REQUEST_HEADERS:Host. [file "/opt/pr4-crs/rules/REQUEST-920-PROTOCOL-ENFORCEMENT.conf"] [line "773"] [id "920350"] [msg "Host header is a numeric IP address"] [data "127.0.0.1:8084"] [severity "WARNING"] [ver "OWASP_CRS/4.31.0"] [tag "application-multi"] [tag "language-multi"] [tag "platform-multi"] [tag "attack-protocol"] [tag "paranoia-level/1"] [tag "OWASP_CRS"] [tag "OWASP_CRS/PROTOCOL-ENFORCEMENT"] [tag "capec/1000/210/272"]
+Message: Warning. detected XSS using libinjection. [file "/opt/pr4-crs/rules/REQUEST-941-APPLICATION-ATTACK-XSS.conf"] [line "102"] [id "941100"] [msg "XSS Attack Detected via libinjection"] [data "Matched Data: XSS data found within ARGS:id: <script>alert(1)</script>"] [severity "CRITICAL"] [ver "OWASP_CRS/4.31.0"] [tag "application-multi"] [tag "language-multi"] [tag "platform-multi"] [tag "attack-xss"] [tag "xss-perf-disable"] [tag "paranoia-level/1"] [tag "OWASP_CRS"] [tag "OWASP_CRS/ATTACK-XSS"] [tag "capec/1000/152/242"]
+Message: Warning. Pattern match "(?i)<script[^>]*>[\\s\\S]*?" at ARGS:id. [file "/opt/pr4-crs/rules/REQUEST-941-APPLICATION-ATTACK-XSS.conf"] [line "130"] [id "941110"] [msg "XSS Filter - Category 1: Script Tag Vector"] [data "Matched Data: <script> found within ARGS:id: <script>alert(1)</script>"] [severity "CRITICAL"] [ver "OWASP_CRS/4.31.0"] [tag "application-multi"] [tag "language-multi"] [tag "platform-multi"] [tag "attack-xss"] [tag "xss-perf-disable"] [tag "paranoia-level/1"] [tag "OWASP_CRS"] [tag "OWASP_CRS/ATTACK-XSS"] [tag "capec/1000/152/242"]
+Message: Warning. Pattern match "(?i)<[^0-9<>A-Z_a-z]*(?:[^\\s\\x0b\"'<>]*:)?[^0-9<>A-Z_a-z]*[^0-9A-Z_a-z]*?(?:s[^0-9A-Z_a-z]*?(?:c[^0-9A-Z_a-z]*?r[^0-9A-Z_a-z]*?i[^0-9A-Z_a-z]*?p[^0-9A-Z_a-z]*?t|t[^0-9A-Z_a-z]*?y[^0-9A-Z_a-z]*?l[^0-9A-Z_a-z]*?e|v[^0-9A-Z_a-z]*?g|e[^0-9A-Z_a-z]*?t[^0- ..." at ARGS:id. [file "/opt/pr4-crs/rules/REQUEST-941-APPLICATION-ATTACK-XSS.conf"] [line "273"] [id "941160"] [msg "NoScript XSS InjectionChecker: HTML Injection"] [data "Matched Data: <script found within ARGS:id: <script>alert(1)</script>"] [severity "CRITICAL"] [ver "OWASP_CRS/4.31.0"] [tag "application-multi"] [tag "language-multi"] [tag "platform-multi"] [tag "attack-xss"] [tag "xss-perf-disable"] [tag "paranoia-level/1"] [tag "OWASP_CRS"] [tag "OWASP_CRS/ATTACK-XSS"] [tag "capec/1000/152/242"]
+Message: Warning. Pattern match "(?i)\\b(?:eval|set(?:timeout|interval)|new[\\s\\x0b]+Function|a(?:lert|tob)|btoa|(?:promp|impor)t|con(?:firm|sole\\.(?:log|dir))|fetch)[\\s\\x0b]*[\\(\\{]" at ARGS:id. [file "/opt/pr4-crs/rules/REQUEST-941-APPLICATION-ATTACK-XSS.conf"] [line "848"] [id "941390"] [msg "Javascript method detected"] [data "Matched Data: alert( found within ARGS:id: <script>alert(1)</script>"] [severity "CRITICAL"] [ver "OWASP_CRS/4.31.0"] [tag "application-multi"] [tag "language-multi"] [tag "platform-nodejs"] [tag "attack-xss"] [tag "xss-perf-disable"] [tag "paranoia-level/1"] [tag "OWASP_CRS"] [tag "OWASP_CRS/ATTACK-XSS"] [tag "capec/1000/152/242"]
+Message: Warning. Operator GE matched 5 at TX:blocking_inbound_anomaly_score. [file "/opt/pr4-crs/rules/REQUEST-949-BLOCKING-EVALUATION.conf"] [line "233"] [id "949110"] [msg "Inbound Anomaly Score Exceeded (Total Score: 23)"] [ver "OWASP_CRS/4.31.0"] [tag "anomaly-evaluation"] [tag "OWASP_CRS"]
+Message: Warning. Unconditional match in SecAction. [file "/opt/pr4-crs/rules/RESPONSE-980-CORRELATION.conf"] [line "99"] [id "980170"] [msg "Anomaly Scores: (Inbound Scores: blocking=23, detection=23, per_pl=23-0-0-0, threshold=5) - (Outbound Scores: blocking=0, detection=0, per_pl=0-0-0-0, threshold=4) - (SQLI=0, XSS=20, RFI=0, LFI=0, RCE=0, PHPI=0, HTTP=0, SESS=0, COMBINED_SCORE=23)"] [ver "OWASP_CRS/4.31.0"] [tag "reporting"] [tag "OWASP_CRS"]
+Apache-Error: [file "apache2_util.c"] [line 275] [level 3] [client 10.0.2.2] ModSecurity: Warning. Pattern match "(?:^([\\\\\\\\d.]+|\\\\\\\\[[\\\\\\\\da-f:]+\\\\\\\\]|[\\\\\\\\da-f:]+)(:[\\\\\\\\d]+)?$)" at REQUEST_HEADERS:Host. [file "/opt/pr4-crs/rules/REQUEST-920-PROTOCOL-ENFORCEMENT.conf"] [line "773"] [id "920350"] [msg "Host header is a numeric IP address"] [data "127.0.0.1:8084"] [severity "WARNING"] [ver "OWASP_CRS/4.31.0"] [tag "application-multi"] [tag "language-multi"] [tag "platform-multi"] [tag "attack-protocol"] [tag "paranoia-level/1"] [tag "OWASP_CRS"] [tag "OWASP_CRS/PROTOCOL-ENFORCEMENT"] [tag "capec/1000/210/272"] [hostname "127.0.0.1"] [uri "/item.php"] [unique_id "ayaJhrafgy1yv4bzUfdzqgAAAAI"]
+Apache-Error: [file "apache2_util.c"] [line 275] [level 3] [client 10.0.2.2] ModSecurity: Warning. detected XSS using libinjection. [file "/opt/pr4-crs/rules/REQUEST-941-APPLICATION-ATTACK-XSS.conf"] [line "102"] [id "941100"] [msg "XSS Attack Detected via libinjection"] [data "Matched Data: XSS data found within ARGS:id: <script>alert(1)</script>"] [severity "CRITICAL"] [ver "OWASP_CRS/4.31.0"] [tag "application-multi"] [tag "language-multi"] [tag "platform-multi"] [tag "attack-xss"] [tag "xss-perf-disable"] [tag "paranoia-level/1"] [tag "OWASP_CRS"] [tag "OWASP_CRS/ATTACK-XSS"] [tag "capec/1000/152/242"] [hostname "127.0.0.1"] [uri "/item.php"] [unique_id "ayaJhrafgy1yv4bzUfdzqgAAAAI"]
+Apache-Error: [file "apache2_util.c"] [line 275] [level 3] [client 10.0.2.2] ModSecurity: Warning. Pattern match "(?i)<script[^>]*>[\\\\\\\\s\\\\\\\\S]*?" at ARGS:id. [file "/opt/pr4-crs/rules/REQUEST-941-APPLICATION-ATTACK-XSS.conf"] [line "130"] [id "941110"] [msg "XSS Filter - Category 1: Script Tag Vector"] [data "Matched Data: <script> found within ARGS:id: <script>alert(1)</script>"] [severity "CRITICAL"] [ver "OWASP_CRS/4.31.0"] [tag "application-multi"] [tag "language-multi"] [tag "platform-multi"] [tag "attack-xss"] [tag "xss-perf-disable"] [tag "paranoia-level/1"] [tag "OWASP_CRS"] [tag "OWASP_CRS/ATTACK-XSS"] [tag "capec/1000/152/242"] [hostname "127.0.0.1"] [uri "/item.php"] [unique_id "ayaJhrafgy1yv4bzUfdzqgAAAAI"]
+Apache-Error: [file "apache2_util.c"] [line 275] [level 3] [client 10.0.2.2] ModSecurity: Warning. Pattern match "(?i)<[^0-9<>A-Z_a-z]*(?:[^\\\\\\\\s\\\\\\\\x0b\\\\"'<>]*:)?[^0-9<>A-Z_a-z]*[^0-9A-Z_a-z]*?(?:s[^0-9A-Z_a-z]*?(?:c[^0-9A-Z_a-z]*?r[^0-9A-Z_a-z]*?i[^0-9A-Z_a-z]*?p[^0-9A-Z_a-z]*?t|t[^0-9A-Z_a-z]*?y[^0-9A-Z_a-z]*?l[^0-9A-Z_a-z]*?e|v[^0-9A-Z_a-z]*?g|e[^0-9A-Z_a-z]*?t[^0- ..." at ARGS:id. [file "/opt/pr4-crs/rules/REQUEST-941-APPLICATION-ATTACK-XSS.conf"] [line "273"] [id "941160"] [msg "NoScript XSS InjectionChecker: HTML Injection"] [data "Matched Data: <script found within ARGS:id: <script>alert(1)</script>"] [severity "CRITICAL"] [ver "OWASP_CRS/4.31.0"] [tag "application-multi"] [tag "language-multi"] [tag "platform-multi"] [tag "attack-xss"] [tag "xss-perf-disable"] [tag "paranoia-level/1"] [tag "OWASP_CRS"] [tag "OWASP_CRS/ATTACK-XSS"] [tag "capec/1000/152/242"] [hostname "127.0.0.1"] [uri "/item.php"] [unique_id "ayaJhrafgy1yv4bzUfdzqgAAAAI"]
+Apache-Error: [file "apache2_util.c"] [line 275] [level 3] [client 10.0.2.2] ModSecurity: Warning. Pattern match "(?i)\\\\\\\\b(?:eval|set(?:timeout|interval)|new[\\\\\\\\s\\\\\\\\x0b]+Function|a(?:lert|tob)|btoa|(?:promp|impor)t|con(?:firm|sole\\\\\\\\.(?:log|dir))|fetch)[\\\\\\\\s\\\\\\\\x0b]*[\\\\\\\\(\\\\\\\\{]" at ARGS:id. [file "/opt/pr4-crs/rules/REQUEST-941-APPLICATION-ATTACK-XSS.conf"] [line "848"] [id "941390"] [msg "Javascript method detected"] [data "Matched Data: alert( found within ARGS:id: <script>alert(1)</script>"] [severity "CRITICAL"] [ver "OWASP_CRS/4.31.0"] [tag "application-multi"] [tag "language-multi"] [tag "platform-nodejs"] [tag "attack-xss"] [tag "xss-perf-disable"] [tag "paranoia-level/1"] [tag "OWASP_CRS"] [tag "OWASP_CRS/ATTACK-XSS"] [tag "capec/1000/152/242"] [hostname "127.0.0.1"] [uri "/item.php"] [unique_id "ayaJhrafgy1yv4bzUfdzqgAAAAI"]
+Apache-Error: [file "apache2_util.c"] [line 275] [level 3] [client 10.0.2.2] ModSecurity: Warning. Operator GE matched 5 at TX:blocking_inbound_anomaly_score. [file "/opt/pr4-crs/rules/REQUEST-949-BLOCKING-EVALUATION.conf"] [line "233"] [id "949110"] [msg "Inbound Anomaly Score Exceeded (Total Score: 23)"] [ver "OWASP_CRS/4.31.0"] [tag "anomaly-evaluation"] [tag "OWASP_CRS"] [hostname "127.0.0.1"] [uri "/item.php"] [unique_id "ayaJhrafgy1yv4bzUfdzqgAAAAI"]
+Apache-Error: [file "apache2_util.c"] [line 275] [level 3] [client 10.0.2.2] ModSecurity: Warning. Unconditional match in SecAction. [file "/opt/pr4-crs/rules/RESPONSE-980-CORRELATION.conf"] [line "99"] [id "980170"] [msg "Anomaly Scores: (Inbound Scores: blocking=23, detection=23, per_pl=23-0-0-0, threshold=5) - (Outbound Scores: blocking=0, detection=0, per_pl=0-0-0-0, threshold=4) - (SQLI=0, XSS=20, RFI=0, LFI=0, RCE=0, PHPI=0, HTTP=0, SESS=0, COMBINED_SCORE=23)"] [ver "OWASP_CRS/4.31.0"] [tag "reporting"] [tag "OWASP_CRS"] [hostname "127.0.0.1"] [uri "/item.php"] [unique_id "ayaJhrafgy1yv4bzUfdzqgAAAAI"]
+Apache-Handler: application/x-httpd-php
+Stopwatch: 1797687686902715 3174 (- - -)
+Stopwatch2: 1797687686902715 3174; combined=2191, p1=779, p2=990, p3=69, p4=223, p5=130, sr=0, sw=0, l=0, gc=0
+Response-Body-Transformed: Dechunked
+Producer: ModSecurity for Apache/2.9.7 (http://www.modsecurity.org/); OWASP_CRS/4.31.0.
+Server: Apache/2.4.58 (Ubuntu)
+Engine-Mode: "DETECTION_ONLY"
+
+--0390dd5d-K--
+SecAction "phase:1,auditlog,id:900990,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.crs_setup_version=4310"
+
+SecRule "&TX:inbound_anomaly_score_threshold" "@eq 0" "phase:1,auditlog,id:901100,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.inbound_anomaly_score_threshold=5"
+
+SecRule "&TX:outbound_anomaly_score_threshold" "@eq 0" "phase:1,auditlog,id:901110,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.outbound_anomaly_score_threshold=4"
+
+SecRule "&TX:reporting_level" "@eq 0" "phase:1,auditlog,id:901111,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.reporting_level=4"
+
+SecRule "&TX:early_blocking" "@eq 0" "phase:1,auditlog,id:901115,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.early_blocking=0"
+
+SecRule "&TX:blocking_paranoia_level" "@eq 0" "phase:1,auditlog,id:901120,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_paranoia_level=1"
+
+SecRule "&TX:detection_paranoia_level" "@eq 0" "phase:1,auditlog,id:901125,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.detection_paranoia_level=%{TX.blocking_paranoia_level}"
+
+SecRule "&TX:sampling_percentage" "@eq 0" "phase:1,auditlog,id:901130,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.sampling_percentage=100"
+
+SecRule "&TX:critical_anomaly_score" "@eq 0" "phase:1,auditlog,id:901140,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.critical_anomaly_score=5"
+
+SecRule "&TX:error_anomaly_score" "@eq 0" "phase:1,auditlog,id:901141,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.error_anomaly_score=4"
+
+SecRule "&TX:warning_anomaly_score" "@eq 0" "phase:1,auditlog,id:901142,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.warning_anomaly_score=3"
+
+SecRule "&TX:notice_anomaly_score" "@eq 0" "phase:1,auditlog,id:901143,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.notice_anomaly_score=2"
+
+SecRule "&TX:allowed_methods" "@eq 0" "phase:1,auditlog,id:901160,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:'tx.allowed_methods=|GET| |HEAD| |POST| |OPTIONS|'"
+
+SecRule "&TX:allowed_request_content_type" "@eq 0" "phase:1,auditlog,id:901162,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:'tx.allowed_request_content_type=|application/x-www-form-urlencoded| |multipart/form-data| |text/xml| |application/xml| |application/soap+xml| |application/json|'"
+
+SecRule "&TX:allowed_request_content_type_charset" "@eq 0" "phase:1,auditlog,id:901168,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:'tx.allowed_request_content_type_charset=|utf-8| |iso-8859-1| |iso-8859-15| |windows-1252|'"
+
+SecRule "&TX:allowed_http_versions" "@eq 0" "phase:1,auditlog,id:901163,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:'tx.allowed_http_versions=|HTTP/1.0| |HTTP/1.1| |HTTP/2| |HTTP/2.0| |HTTP/3| |HTTP/3.0|'"
+
+SecRule "&TX:restricted_extensions" "@eq 0" "phase:1,auditlog,id:901164,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:'tx.restricted_extensions=.ani/ .asa/ .asax/ .ascx/ .back/ .backup/ .bak/ .bck/ .bk/ .bkp/ .bat/ .cdx/ .cer/ .cfg/ .cmd/ .cnf/ .com/ .compositefont/ .config/ .conf/ .copy/ .crt/ .cs/ .csproj/ .csr/ .dat/ .db/ .dbf/ .dist/ .dll/ .dos/ .dpkg-dist/ .drv/ .gadget/ .hta/ .htr/ .htw/ .ida/ .idc/ .idq/ .inc/ .inf/ .ini/ .jks/ .jse/ .key/ .licx/ .lnk/ .lock/ .log/ .mdb/ .msc/ .ocx/ .old/ .pass/ .pdb/ .pfx/ .pif/ .pem/ .pol/ .prf/ .printer/ .pwd/ .rdb/ .rdp/ .reg/ .resources/ .resx/ .sav/ .save/ .scr/ .sct/ .sh/ .shs/ .sql/ .sqlite/ .sqlite3/ .swap/ .swo/ .swp/ .sys/ .temp/ .tfstate/ .tlb/ .tmp/ .vb/ .vbe/ .vbs/ .vbproj/ .vsdisco/ .vxd/ .webinfo/ .ws/ .wsc/ .wsf/ .wsh/ .xsd/ .xsx/'"
+
+SecRule "&TX:restricted_headers_basic" "@eq 0" "phase:1,auditlog,id:901165,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:'tx.restricted_headers_basic=/content-encoding/ /proxy/ /lock-token/ /content-range/ /if/ /x-http-method-override/ /x-http-method/ /x-method-override/ /x-middleware-subrequest/ /expect/'"
+
+SecRule "&TX:restricted_headers_extended" "@eq 0" "phase:1,auditlog,id:901171,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.restricted_headers_extended=/accept-charset/"
+
+SecRule "&TX:allow_method_override_parameter" "@eq 0" "phase:1,auditlog,id:901510,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.allow_method_override_parameter=0"
+
+SecRule "&TX:enforce_bodyproc_urlencoded" "@eq 0" "phase:1,auditlog,id:901167,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.enforce_bodyproc_urlencoded=0"
+
+SecRule "&TX:crs_validate_utf8_encoding" "@eq 0" "phase:1,auditlog,id:901169,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.crs_validate_utf8_encoding=1"
+
+SecRule "&TX:crs_skip_response_analysis" "@eq 0" "phase:1,auditlog,id:901170,pass,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.crs_skip_response_analysis=0"
+
+SecAction "phase:1,auditlog,id:901200,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_inbound_anomaly_score=0,setvar:tx.detection_inbound_anomaly_score=0,setvar:tx.inbound_anomaly_score_pl1=0,setvar:tx.inbound_anomaly_score_pl2=0,setvar:tx.inbound_anomaly_score_pl3=0,setvar:tx.inbound_anomaly_score_pl4=0,setvar:tx.sql_injection_score=0,setvar:tx.xss_score=0,setvar:tx.rfi_score=0,setvar:tx.lfi_score=0,setvar:tx.rce_score=0,setvar:tx.php_injection_score=0,setvar:tx.http_violation_score=0,setvar:tx.session_fixation_score=0,setvar:tx.blocking_outbound_anomaly_score=0,setvar:tx.detection_outbound_anomaly_score=0,setvar:tx.outbound_anomaly_score_pl1=0,setvar:tx.outbound_anomaly_score_pl2=0,setvar:tx.outbound_anomaly_score_pl3=0,setvar:tx.outbound_anomaly_score_pl4=0,setvar:tx.anomaly_score=0"
+
+SecRule "REQBODY_PROCESSOR" "!@rx (?:URLENCODED|MULTIPART|XML|JSON)" "phase:1,id:901340,pass,nolog,noauditlog,msg:'Enabling body inspection',tag:OWASP_CRS,ctl:forceRequestBodyVariable=On,ver:OWASP_CRS/4.31.0"
+
+SecRule "TX:sampling_percentage" "@eq 100" "phase:1,auditlog,id:901400,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-SAMPLING"
+
+SecRule "REQUEST_METHOD" "@rx ^.*$" "phase:1,log,auditlog,id:911100,block,capture,t:none,msg:'Method is not allowed by policy',logdata:%{MATCHED_VAR},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-generic,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/METHOD-ENFORCEMENT,tag:capec/1000/210/272/220/274,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.request_method=|%{tx.0}|,chain"
+#SecRule "TX:request_method" "!@within %{tx.allowed_methods}" "t:none,setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:911013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-911-METHOD-ENFORCEMENT"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:913013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-913-SCANNER-DETECTION"
+
+SecRule "REQUEST_METHOD" "@rx ^(?:GET|HEAD)$" "phase:1,log,auditlog,id:920170,block,t:none,msg:'GET or HEAD Request with Body Content',logdata:%{MATCHED_VAR},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,chain"
+#SecRule "REQUEST_HEADERS:Content-Length" "!@rx ^0?$" "t:none,setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_METHOD" "@rx ^(?:GET|HEAD)$" "phase:1,log,auditlog,id:920171,block,t:none,msg:'GET or HEAD Request with Transfer-Encoding',logdata:%{MATCHED_VAR},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,chain"
+#SecRule "&REQUEST_HEADERS:Transfer-Encoding" "!@eq 0" "t:none,setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_PROTOCOL" "!@within HTTP/2 HTTP/2.0 HTTP/3 HTTP/3.0" "phase:1,log,auditlog,id:920180,block,t:none,msg:'POST without Content-Length and Transfer-Encoding headers',logdata:%{MATCHED_VAR},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:WARNING,chain"
+#SecRule "REQUEST_METHOD" "@streq POST" "chain"
+#SecRule "&REQUEST_HEADERS:Content-Length" "@eq 0" "chain"
+#SecRule "&REQUEST_HEADERS:Transfer-Encoding" "@eq 0" "setvar:tx.inbound_anomaly_score_pl1=+%{tx.warning_anomaly_score}"
+
+SecRule "REQUEST_HEADERS:Host" "@rx (?:^([\\d.]+|\\[[\\da-f:]+\\]|[\\da-f:]+)(:[\\d]+)?$)" "phase:1,log,auditlog,id:920350,block,t:none,msg:'Host header is a numeric IP address',logdata:%{MATCHED_VAR},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:WARNING,setvar:tx.inbound_anomaly_score_pl1=+%{tx.warning_anomaly_score}"
+
+SecRule "REQUEST_PROTOCOL" "@rx ^.*$" "phase:1,log,auditlog,id:920430,block,capture,t:none,msg:'HTTP protocol version is not allowed by policy',logdata:%{MATCHED_VAR},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.request_protocol=|%{tx.0}|,chain"
+#SecRule "TX:request_protocol" "!@within %{tx.allowed_http_versions}" "t:none,setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_BASENAME" "@rx \\.([^.]+)$" "phase:1,log,auditlog,id:920440,block,capture,t:none,t:urlDecodeUni,msg:'URL file extension is restricted by policy',logdata:%{TX.0},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.extension=.%{tx.1}/,chain"
+#SecRule "TX:EXTENSION" "@within %{tx.restricted_extensions}" "t:none,t:lowercase,setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_HEADERS_NAMES" "@rx ^.*$" "phase:1,log,auditlog,id:920450,block,capture,t:none,t:lowercase,msg:'HTTP header is restricted by policy (%{MATCHED_VAR})',logdata:'Restricted header detected: %{MATCHED_VAR}',tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.header_name_920450_%{tx.0}=/%{tx.0}/,chain"
+#SecRule "TX:/^header_name_920450_/" "@within %{tx.restricted_headers_basic}" "setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_HEADERS_NAMES" "@rx ^.*$" "phase:1,log,auditlog,id:920450,block,capture,t:none,t:lowercase,msg:'HTTP header is restricted by policy (%{MATCHED_VAR})',logdata:'Restricted header detected: %{MATCHED_VAR}',tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.header_name_920450_%{tx.0}=/%{tx.0}/,chain"
+#SecRule "TX:/^header_name_920450_/" "@within %{tx.restricted_headers_basic}" "setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_HEADERS_NAMES" "@rx ^.*$" "phase:1,log,auditlog,id:920450,block,capture,t:none,t:lowercase,msg:'HTTP header is restricted by policy (%{MATCHED_VAR})',logdata:'Restricted header detected: %{MATCHED_VAR}',tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.header_name_920450_%{tx.0}=/%{tx.0}/,chain"
+#SecRule "TX:/^header_name_920450_/" "@within %{tx.restricted_headers_basic}" "setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_HEADERS_NAMES" "@rx ^.*$" "phase:1,log,auditlog,id:920450,block,capture,t:none,t:lowercase,msg:'HTTP header is restricted by policy (%{MATCHED_VAR})',logdata:'Restricted header detected: %{MATCHED_VAR}',tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/210/272,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.header_name_920450_%{tx.0}=/%{tx.0}/,chain"
+#SecRule "TX:/^header_name_920450_/" "@within %{tx.restricted_headers_basic}" "setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:920013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-920-PROTOCOL-ENFORCEMENT"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:921013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-921-PROTOCOL-ATTACK"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:930013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-930-APPLICATION-ATTACK-LFI"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:931013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-931-APPLICATION-ATTACK-RFI"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:932013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-932-APPLICATION-ATTACK-RCE"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:933013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-933-APPLICATION-ATTACK-PHP"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:934013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-934-APPLICATION-ATTACK-GENERIC"
+
+SecRule "REQUEST_FILENAME" "!@validateByteRange 20,45-47,48-57,65-90,95,97-122" "phase:1,auditlog,id:941010,pass,t:none,nolog,tag:OWASP_CRS,tag:OWASP_CRS/ATTACK-XSS,ctl:ruleRemoveTargetByTag=xss-perf-disable;REQUEST_FILENAME,ver:OWASP_CRS/4.31.0"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:941013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-941-APPLICATION-ATTACK-XSS"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:942013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-942-APPLICATION-ATTACK-SQLI"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:943013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-943-APPLICATION-ATTACK-SESSION-FIXATION"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:944013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-944-APPLICATION-ATTACK-JAVA"
+
+SecRule "TX:BLOCKING_PARANOIA_LEVEL" "@ge 1" "phase:1,auditlog,id:949052,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_inbound_anomaly_score=+%{tx.inbound_anomaly_score_pl1}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@ge 1" "phase:1,auditlog,id:949152,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.detection_inbound_anomaly_score=+%{tx.inbound_anomaly_score_pl1}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:949013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-949-BLOCKING-EVALUATION"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:1,auditlog,id:980013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-980-CORRELATION"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:911014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-911-METHOD-ENFORCEMENT"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:913014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-913-SCANNER-DETECTION"
+
+SecRule "TX:CRS_VALIDATE_UTF8_ENCODING" "@eq 1" "phase:2,log,auditlog,id:920250,block,t:none,msg:'UTF8 Encoding Abuse Attack Attempt',logdata:%{MATCHED_VAR},tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-protocol,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/PROTOCOL-ENFORCEMENT,tag:capec/1000/255/153/267,ver:OWASP_CRS/4.31.0,severity:WARNING,chain"
+#SecRule "REQUEST_FILENAME|ARGS|ARGS_NAMES" "@validateUtf8Encoding " "setvar:tx.inbound_anomaly_score_pl1=+%{tx.warning_anomaly_score}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:920014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-920-PROTOCOL-ENFORCEMENT"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:921014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-921-PROTOCOL-ATTACK"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:930014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-930-APPLICATION-ATTACK-LFI"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:931014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-931-APPLICATION-ATTACK-RFI"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:932014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-932-APPLICATION-ATTACK-RCE"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:933014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-933-APPLICATION-ATTACK-PHP"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:934014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-934-APPLICATION-ATTACK-GENERIC"
+
+SecRule "REQUEST_COOKIES|REQUEST_COOKIES_NAMES|REQUEST_HEADERS:User-Agent|ARGS_NAMES|ARGS|XML:/*|XML://@*|!REQUEST_COOKIES:/^_ga(?:_\\w+)?$/|!REQUEST_COOKIES:__gads|!REQUEST_COOKIES:FCCDCF|!REQUEST_COOKIES:/^pbjs-\\w+$/" "@detectXSS " "phase:2,log,auditlog,id:941100,block,t:none,t:utf8toUnicode,t:urlDecodeUni,t:htmlEntityDecode,t:jsDecode,t:cssDecode,t:removeNulls,msg:'XSS Attack Detected via libinjection',logdata:'Matched Data: XSS data found within %{MATCHED_VAR_NAME}: %{MATCHED_VAR}',tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-xss,tag:xss-perf-disable,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/ATTACK-XSS,tag:capec/1000/152/242,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.xss_score=+%{tx.critical_anomaly_score},setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_COOKIES|REQUEST_COOKIES_NAMES|REQUEST_FILENAME|REQUEST_HEADERS|!REQUEST_HEADERS:Cookie|ARGS_NAMES|ARGS|XML:/*|XML://@*" "@rx (?i)<script[^>]*>[\\s\\S]*?" "phase:2,log,auditlog,id:941110,block,capture,t:none,t:utf8toUnicode,t:urlDecodeUni,t:htmlEntityDecode,t:jsDecode,t:cssDecode,t:removeNulls,msg:'XSS Filter - Category 1: Script Tag Vector',logdata:'Matched Data: %{TX.0} found within %{MATCHED_VAR_NAME}: %{MATCHED_VAR}',tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-xss,tag:xss-perf-disable,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/ATTACK-XSS,tag:capec/1000/152/242,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.xss_score=+%{tx.critical_anomaly_score},setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_COOKIES|REQUEST_COOKIES_NAMES|REQUEST_HEADERS:User-Agent|REQUEST_HEADERS:Referer|ARGS_NAMES|ARGS|REQUEST_FILENAME|XML:/*|XML://@*" "@rx (?i)<[^0-9<>A-Z_a-z]*(?:[^\\s\\x0b\"'<>]*:)?[^0-9<>A-Z_a-z]*[^0-9A-Z_a-z]*?(?:s[^0-9A-Z_a-z]*?(?:c[^0-9A-Z_a-z]*?r[^0-9A-Z_a-z]*?i[^0-9A-Z_a-z]*?p[^0-9A-Z_a-z]*?t|t[^0-9A-Z_a-z]*?y[^0-9A-Z_a-z]*?l[^0-9A-Z_a-z]*?e|v[^0-9A-Z_a-z]*?g|e[^0-9A-Z_a-z]*?t[^0-9>A-Z_a-z])|f[^0-9A-Z_a-z]*?o[^0-9A-Z_a-z]*?r[^0-9A-Z_a-z]*?m|d[^0-9A-Z_a-z]*?i[^0-9A-Z_a-z]*?a[^0-9A-Z_a-z]*?l[^0-9A-Z_a-z]*?o[^0-9A-Z_a-z]*?g|m[^0-9A-Z_a-z]*?(?:a[^0-9A-Z_a-z]*?r[^0-9A-Z_a-z]*?q[^0-9A-Z_a-z]*?u[^0-9A-Z_a-z]*?e[^0-9A-Z_a-z]*?e|e[^0-9A-Z_a-z]*?t[^0-9A-Z_a-z]*?a[^0-9>A-Z_a-z])|(?:l[^0-9A-Z_a-z]*?i[^0-9A-Z_a-z]*?n[^0-9A-Z_a-z]*?k|o[^0-9A-Z_a-z]*?b[^0-9A-Z_a-z]*?j[^0-9A-Z_a-z]*?e[^0-9A-Z_a-z]*?c[^0-9A-Z_a-z]*?t|e[^0-9A-Z_a-z]*?m[^0-9A-Z_a-z]*?b[^0-9A-Z_a-z]*?e[^0-9A-Z_a-z]*?d|a[^0-9A-Z_a-z]*?(?:p[^0-9A-Z_a-z]*?p[^0-9A-Z_a-z]*?l[^0-9A-Z_a-z]*?e[^0-9A-Z_a-z]*?t|u[^0-9A-Z_a-z]*?d[^0-9A-Z_a-z]*?i[^0-9A-Z_a-z]*?o|n[^0-9A-Z_a-z]*?i[^0-9A-Z_a-z]*?m[^0-9A-Z_a-z]*?a[^0-9A-Z_a-z]*?t[^0-9A-Z_a-z]*?e)|p[^0-9A-Z_a-z]*?a[^0-9A-Z_a-z]*?r[^0-9A-Z_a-z]*?a[^0-9A-Z_a-z]*?m|i?[^0-9A-Z_a-z]*?f[^0-9A-Z_a-z]*?r[^0-9A-Z_a-z]*?a[^0-9A-Z_a-z]*?m[^0-9A-Z_a-z]*?e|b[^0-9A-Z_a-z]*?(?:a[^0-9A-Z_a-z]*?s[^0-9A-Z_a-z]*?e|o[^0-9A-Z_a-z]*?d[^0-9A-Z_a-z]*?y|i[^0-9A-Z_a-z]*?n[^0-9A-Z_a-z]*?d[^0-9A-Z_a-z]*?i[^0-9A-Z_a-z]*?n[^0-9A-Z_a-z]*?g[^0-9A-Z_a-z]*?s)|i[^0-9A-Z_a-z]*?m[^0-9A-Z_a-z]*?a?[^0-9A-Z_a-z]*?g[^0-9A-Z_a-z]*?e?|v[^0-9A-Z_a-z]*?i[^0-9A-Z_a-z]*?d[^0-9A-Z_a-z]*?e[^0-9A-Z_a-z]*?o)[^0-9>A-Z_a-z])|(?:<[0-9A-Z_a-z][^\\s\\x0b/]*[\\s\\x0b/]|[\"'](?:[^\\s\\x0b/]*[\\s\\x0b/])?)(?:background|formaction|lowsrc|on(?:a(?:bort|ctivate|d(?:apteradded|dtrack)|fter(?:print|(?:scriptexecu|upda)te)|lerting|n(?:imation(?:cancel|end|iteration|start)|tennastatechange)|ppcommand|u(?:dio(?:end|process|start)|xclick))|b(?:e(?:fore(?:(?:(?:(?:de)?activa|scriptexecu)t|toggl)e|c(?:opy|ut)|editfocus|input|p(?:aste|rint)|u(?:nload|pdate))|gin(?:Event)?)|l(?:ocked|ur)|oun(?:ce|dary)|roadcast|usy)|c(?:a(?:(?:ch|llschang)ed|nplay(?:through)?|rdstatechange)|(?:ell|fstate)change|h(?:a(?:rging(?:time)?cha)?nge|ecking)|l(?:ick|ose)|o(?:m(?:mand(?:update)?|p(?:lete|osition(?:end|start|update)))|n(?:nect(?:ed|ing)|t(?:extmenu|rolselect))|py)|u(?:echange|t))|d(?:ata(?:(?:availabl|chang)e|error|setc(?:hanged|omplete))|blclick|e(?:activate|livery(?:error|success)|vice(?:found|light|(?:mo|orienta)tion|proximity))|i(?:aling|s(?:abled|c(?:hargingtimechange|onnect(?:ed|ing))))|o(?:m(?:a(?:ctivate|ttrmodified)|(?:characterdata|subtree)modified|focus(?:in|out)|mousescroll|node(?:inserted(?:intodocument)?|removed(?:fromdocument)?))|wnloading)|r(?:ag(?:drop|e(?:n(?:d|ter)|xit)|(?:gestur|leav)e|over|start)|op)|urationchange)|e(?:mptied|n(?:abled|d(?:ed|Event)?|ter)|rror(?:update)?|xit)|f(?:ailed|i(?:lterchange|nish)|o(?:cus(?:in|out)?|rm(?:change|input))|ullscreenchange)|g(?:amepad(?:axismove|button(?:down|up)|(?:dis)?connected)|et)|h(?:ashchange|e(?:adphoneschange|l[dp])|olding)|i(?:cc(?:cardlockerror|infochange)|n(?:coming|put|valid))|key(?:down|press|up)|l(?:evelchange|o(?:ad(?:e(?:d(?:meta)?data|nd)|start)?|secapture)|y)|m(?:ark|essage|o(?:use(?:down|enter|(?:lea|mo)ve|o(?:ut|ver)|up|wheel)|ve(?:end|start)?|z(?:a(?:fterpaint|udioavailable)|(?:beforeresiz|orientationchang|t(?:apgestur|imechang))e|(?:edgeui(?:c(?:ancel|omplet)|start)e|network(?:down|up)loa)d|fullscreen(?:change|error)|m(?:agnifygesture(?:start|update)?|ouse(?:hittest|pixelscroll))|p(?:ointerlock(?:change|error)|resstapgesture)|rotategesture(?:start|update)?|s(?:crolledareachanged|wipegesture(?:end|start|update)?))))|no(?:match|update)|o(?:(?:bsolet|(?:ff|n)lin)e|pen|verflow(?:changed)?)|p(?:a(?:ge(?:hide|show)|int|(?:st|us)e)|lay(?:ing)?|o(?:inter(?:down|enter|(?:(?:lea|mo)v|rawupdat)e|o(?:ut|ver)|up)|p(?:state|up(?:hid(?:den|ing)|show(?:ing|n))))|ro(?:gress|pertychange))|r(?:atechange|e(?:adystatechange|ceived|movetrack|peat(?:Event)?|quest|s(?:et|ize|u(?:lt|m(?:e|ing)))|trieving)|ow(?:e(?:nter|xit)|s(?:delete|inserted)))|s(?:croll(?:end)?|e(?:arch|ek(?:complete|ed|ing)|lect(?:ionchange|start)?|n(?:ding|t)|t)|how|(?:ound|peech)(?:end|start)|t(?:a(?:lled|rt|t(?:echange|uschanged))|k(?:comma|sessione)nd|op)|u(?:bmit|ccess|spend)|vg(?:abort|error|(?:un)?load|resize|scroll|zoom))|t(?:ext|ime(?:out|update)|o(?:ggle|uch(?:cancel|en(?:d|ter)|(?:lea|mo)ve|start))|ransition(?:cancel|end|run|start))|u(?:n(?:derflow|handledrejection|load)|p(?:dateready|gradeneeded)|s(?:erproximity|sdreceived))|v(?:ersion|o(?:ic|lum)e)change|w(?:a(?:it|rn)ing|ebkit(?:animation(?:end|iteration|start)|(?:playbacktargetavailabilitychange|transitionen)d)|heel)|zoom)|ping|s(?:rc|tyle))[\\x08-\\n\\f\\r ]*?=" "phase:2,log,auditlog,id:941160,block,capture,t:none,t:utf8toUnicode,t:urlDecodeUni,t:htmlEntityDecode,t:jsDecode,t:cssDecode,t:removeNulls,msg:'NoScript XSS InjectionChecker: HTML Injection',logdata:'Matched Data: %{TX.0} found within %{MATCHED_VAR_NAME}: %{MATCHED_VAR}',tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-xss,tag:xss-perf-disable,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/ATTACK-XSS,tag:capec/1000/152/242,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.xss_score=+%{tx.critical_anomaly_score},setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "REQUEST_COOKIES|REQUEST_COOKIES_NAMES|ARGS_NAMES|ARGS|REQUEST_FILENAME|XML:/*|XML://@*" "@rx (?i)\\b(?:eval|set(?:timeout|interval)|new[\\s\\x0b]+Function|a(?:lert|tob)|btoa|(?:promp|impor)t|con(?:firm|sole\\.(?:log|dir))|fetch)[\\s\\x0b]*[\\(\\{]" "phase:2,log,auditlog,id:941390,block,capture,t:none,t:htmlEntityDecode,t:jsDecode,msg:'Javascript method detected',logdata:'Matched Data: %{TX.0} found within %{MATCHED_VAR_NAME}: %{MATCHED_VAR}',tag:application-multi,tag:language-multi,tag:platform-nodejs,tag:attack-xss,tag:xss-perf-disable,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/ATTACK-XSS,tag:capec/1000/152/242,ver:OWASP_CRS/4.31.0,severity:CRITICAL,setvar:tx.xss_score=+%{tx.critical_anomaly_score},setvar:tx.inbound_anomaly_score_pl1=+%{tx.critical_anomaly_score}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:941014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-941-APPLICATION-ATTACK-XSS"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:942014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-942-APPLICATION-ATTACK-SQLI"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:943014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-943-APPLICATION-ATTACK-SESSION-FIXATION"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:944014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-944-APPLICATION-ATTACK-JAVA"
+
+SecAction "phase:2,auditlog,id:949059,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_inbound_anomaly_score=0"
+
+SecAction "phase:2,auditlog,id:949159,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.detection_inbound_anomaly_score=0"
+
+SecRule "TX:BLOCKING_PARANOIA_LEVEL" "@ge 1" "phase:2,auditlog,id:949060,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_inbound_anomaly_score=+%{tx.inbound_anomaly_score_pl1}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@ge 1" "phase:2,auditlog,id:949160,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.detection_inbound_anomaly_score=+%{tx.inbound_anomaly_score_pl1}"
+
+SecRule "TX:BLOCKING_INBOUND_ANOMALY_SCORE" "@ge %{tx.inbound_anomaly_score_threshold}" "phase:2,log,auditlog,id:949110,deny,t:none,msg:'Inbound Anomaly Score Exceeded (Total Score: %{TX.BLOCKING_INBOUND_ANOMALY_SCORE})',tag:anomaly-evaluation,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:949014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-REQUEST-949-BLOCKING-EVALUATION"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:2,auditlog,id:980014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-980-CORRELATION"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:950013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-950-DATA-LEAKAGES"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:951013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-951-DATA-LEAKAGES-SQL"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:952013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-952-DATA-LEAKAGES-JAVA"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:953013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-953-DATA-LEAKAGES-PHP"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:954013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-954-DATA-LEAKAGES-IIS"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:955013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-955-WEB-SHELLS"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:956013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-956-DATA-LEAKAGES-RUBY"
+
+SecRule "TX:BLOCKING_PARANOIA_LEVEL" "@ge 1" "phase:3,auditlog,id:959052,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_outbound_anomaly_score=+%{tx.outbound_anomaly_score_pl1}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@ge 1" "phase:3,auditlog,id:959152,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.detection_outbound_anomaly_score=+%{tx.outbound_anomaly_score_pl1}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:3,auditlog,id:959013,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-959-BLOCKING-EVALUATION"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:950014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-950-DATA-LEAKAGES"
+
+SecRule "RESPONSE_BODY" "!@pmFromFile sql-errors.data" "phase:4,auditlog,id:951100,t:none,nolog,tag:application-multi,tag:language-multi,tag:platform-multi,tag:attack-disclosure,tag:OWASP_CRS,tag:OWASP_CRS/DATA-LEAKAGES-SQL,tag:capec/1000/118/116/54,ver:OWASP_CRS/4.31.0,skipAfter:END-SQL-ERROR-MATCH-PL1"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:951014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-951-DATA-LEAKAGES-SQL"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:952014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-952-DATA-LEAKAGES-JAVA"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:953014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-953-DATA-LEAKAGES-PHP"
+
+SecRule "RESPONSE_STATUS" "!@rx ^404$" "phase:4,log,auditlog,id:954130,block,capture,t:none,msg:'IIS Information Leakage',logdata:'Matched Data: %{TX.0} found within %{MATCHED_VAR_NAME}',tag:application-multi,tag:language-multi,tag:platform-iis,tag:platform-windows,tag:attack-disclosure,tag:paranoia-level/1,tag:OWASP_CRS,tag:OWASP_CRS/DATA-LEAKAGES-IIS,tag:capec/1000/118/116,ver:OWASP_CRS/4.31.0,severity:ERROR,chain"
+#SecRule "RESPONSE_BODY" "@rx \\bServer Error in.{0,50}?\\bApplication\\b" "capture,t:none,setvar:tx.outbound_anomaly_score_pl1=+%{tx.error_anomaly_score}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:954014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-954-DATA-LEAKAGES-IIS"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:955014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-955-WEB-SHELLS"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:956014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-956-DATA-LEAKAGES-RUBY"
+
+SecAction "phase:4,auditlog,id:959059,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_outbound_anomaly_score=0"
+
+SecAction "phase:4,auditlog,id:959159,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.detection_outbound_anomaly_score=0"
+
+SecRule "TX:BLOCKING_PARANOIA_LEVEL" "@ge 1" "phase:4,auditlog,id:959060,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_outbound_anomaly_score=+%{tx.outbound_anomaly_score_pl1}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@ge 1" "phase:4,auditlog,id:959160,pass,t:none,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.detection_outbound_anomaly_score=+%{tx.outbound_anomaly_score_pl1}"
+
+SecRule "TX:DETECTION_PARANOIA_LEVEL" "@lt 2" "phase:4,auditlog,id:959014,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:END-RESPONSE-959-BLOCKING-EVALUATION"
+
+SecAction "phase:5,id:980099,pass,t:none,nolog,noauditlog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,setvar:tx.blocking_anomaly_score=%{tx.blocking_inbound_anomaly_score},setvar:tx.blocking_anomaly_score=+%{tx.blocking_outbound_anomaly_score},setvar:tx.detection_anomaly_score=%{tx.detection_inbound_anomaly_score},setvar:tx.detection_anomaly_score=+%{tx.detection_outbound_anomaly_score},setvar:tx.anomaly_score=%{tx.blocking_inbound_anomaly_score},setvar:tx.anomaly_score=+%{tx.blocking_outbound_anomaly_score}"
+
+SecRule "TX:BLOCKING_INBOUND_ANOMALY_SCORE" "@ge %{tx.inbound_anomaly_score_threshold}" "phase:5,auditlog,id:980044,nolog,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0,skipAfter:LOG-REPORTING"
+
+SecAction "phase:5,log,id:980170,pass,t:none,noauditlog,msg:'Anomaly Scores: (Inbound Scores: blocking=%{tx.blocking_inbound_anomaly_score}, detection=%{tx.detection_inbound_anomaly_score}, per_pl=%{tx.inbound_anomaly_score_pl1}-%{tx.inbound_anomaly_score_pl2}-%{tx.inbound_anomaly_score_pl3}-%{tx.inbound_anomaly_score_pl4}, threshold=%{tx.inbound_anomaly_score_threshold}) - (Outbound Scores: blocking=%{tx.blocking_outbound_anomaly_score}, detection=%{tx.detection_outbound_anomaly_score}, per_pl=%{tx.outbound_anomaly_score_pl1}-%{tx.outbound_anomaly_score_pl2}-%{tx.outbound_anomaly_score_pl3}-%{tx.outbound_anomaly_score_pl4}, threshold=%{tx.outbound_anomaly_score_threshold}) - (SQLI=%{tx.sql_injection_score}, XSS=%{tx.xss_score}, RFI=%{tx.rfi_score}, LFI=%{tx.lfi_score}, RCE=%{tx.rce_score}, PHPI=%{tx.php_injection_score}, HTTP=%{tx.http_violation_score}, SESS=%{tx.session_fixation_score}, COMBINED_SCORE=%{tx.anomaly_score})',tag:reporting,tag:OWASP_CRS,ver:OWASP_CRS/4.31.0"
+
+
+--0390dd5d-Z--
+

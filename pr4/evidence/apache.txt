@@ -1,0 +1,135 @@
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+apache2	2.4.58-1ubuntu8.21
+libapache2-mod-php8.3	8.3.6-0ubuntu0.24.04.14
+libapache2-mod-security2	2.9.7-1build3
+PHP 8.3.6 (cli) (built: Nov 18 2026 23:42:07) (NTS)
+Copyright (c) The PHP Group
+Zend Engine v4.3.6, Copyright (c) Zend Technologies
+    with Zend OPcache v8.3.6, Copyright (c), by Zend Technologies
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using fec0::5054:ff:fe12:3456. Set the 'ServerName' directive globally to suppress this message
+Syntax OK
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using fec0::5054:ff:fe12:3456. Set the 'ServerName' directive globally to suppress this message
+Loaded Modules:
+ core_module (static)
+ so_module (static)
+ watchdog_module (static)
+ http_module (static)
+ log_config_module (static)
+ logio_module (static)
+ version_module (static)
+ unixd_module (static)
+ access_compat_module (shared)
+ alias_module (shared)
+ auth_basic_module (shared)
+ authn_core_module (shared)
+ authn_file_module (shared)
+ authz_core_module (shared)
+ authz_host_module (shared)
+ authz_user_module (shared)
+ autoindex_module (shared)
+ deflate_module (shared)
+ dir_module (shared)
+ env_module (shared)
+ filter_module (shared)
+ mime_module (shared)
+ mpm_prefork_module (shared)
+ negotiation_module (shared)
+ php_module (shared)
+ reqtimeout_module (shared)
+ security2_module (shared)
+ setenvif_module (shared)
+ status_module (shared)
+ unique_id_module (shared)
+Included configuration files:
+  (*) /etc/apache2/apache2.conf
+    (146) /etc/apache2/mods-enabled/access_compat.load
+    (146) /etc/apache2/mods-enabled/alias.load
+    (146) /etc/apache2/mods-enabled/auth_basic.load
+    (146) /etc/apache2/mods-enabled/authn_core.load
+    (146) /etc/apache2/mods-enabled/authn_file.load
+    (146) /etc/apache2/mods-enabled/authz_core.load
+    (146) /etc/apache2/mods-enabled/authz_host.load
+    (146) /etc/apache2/mods-enabled/authz_user.load
+    (146) /etc/apache2/mods-enabled/autoindex.load
+    (146) /etc/apache2/mods-enabled/deflate.load
+    (146) /etc/apache2/mods-enabled/dir.load
+    (146) /etc/apache2/mods-enabled/env.load
+    (146) /etc/apache2/mods-enabled/filter.load
+    (146) /etc/apache2/mods-enabled/mime.load
+    (146) /etc/apache2/mods-enabled/mpm_prefork.load
+    (146) /etc/apache2/mods-enabled/negotiation.load
+    (146) /etc/apache2/mods-enabled/php8.3.load
+    (146) /etc/apache2/mods-enabled/reqtimeout.load
+    (146) /etc/apache2/mods-enabled/security2.load
+    (146) /etc/apache2/mods-enabled/setenvif.load
+    (146) /etc/apache2/mods-enabled/status.load
+    (146) /etc/apache2/mods-enabled/unique_id.load
+    (147) /etc/apache2/mods-enabled/alias.conf
+    (147) /etc/apache2/mods-enabled/autoindex.conf
+    (147) /etc/apache2/mods-enabled/deflate.conf
+    (147) /etc/apache2/mods-enabled/dir.conf
+    (147) /etc/apache2/mods-enabled/mime.conf
+    (147) /etc/apache2/mods-enabled/mpm_prefork.conf
+    (147) /etc/apache2/mods-enabled/negotiation.conf
+    (147) /etc/apache2/mods-enabled/php8.3.conf
+    (147) /etc/apache2/mods-enabled/reqtimeout.conf
+    (147) /etc/apache2/mods-enabled/security2.conf
+      (3) /etc/modsecurity/modsecurity.conf
+      (4) /etc/modsecurity/pr4-local.conf
+      (5) /opt/pr4-crs/crs-setup.conf
+      (6) /opt/pr4-crs/rules/REQUEST-901-INITIALIZATION.conf
+      (6) /opt/pr4-crs/rules/REQUEST-905-COMMON-EXCEPTIONS.conf
+      (6) /opt/pr4-crs/rules/REQUEST-911-METHOD-ENFORCEMENT.conf
+      (6) /opt/pr4-crs/rules/REQUEST-913-SCANNER-DETECTION.conf
+      (6) /opt/pr4-crs/rules/REQUEST-920-PROTOCOL-ENFORCEMENT.conf
+      (6) /opt/pr4-crs/rules/REQUEST-921-PROTOCOL-ATTACK.conf
+      (6) /opt/pr4-crs/rules/REQUEST-922-MULTIPART-ATTACK.conf
+      (6) /opt/pr4-crs/rules/REQUEST-930-APPLICATION-ATTACK-LFI.conf
+      (6) /opt/pr4-crs/rules/REQUEST-931-APPLICATION-ATTACK-RFI.conf
+      (6) /opt/pr4-crs/rules/REQUEST-932-APPLICATION-ATTACK-RCE.conf
+      (6) /opt/pr4-crs/rules/REQUEST-933-APPLICATION-ATTACK-PHP.conf
+      (6) /opt/pr4-crs/rules/REQUEST-934-APPLICATION-ATTACK-GENERIC.conf
+      (6) /opt/pr4-crs/rules/REQUEST-941-APPLICATION-ATTACK-XSS.conf
+      (6) /opt/pr4-crs/rules/REQUEST-942-APPLICATION-ATTACK-SQLI.conf
+      (6) /opt/pr4-crs/rules/REQUEST-943-APPLICATION-ATTACK-SESSION-FIXATION.conf
+      (6) /opt/pr4-crs/rules/REQUEST-944-APPLICATION-ATTACK-JAVA.conf
+      (6) /opt/pr4-crs/rules/REQUEST-949-BLOCKING-EVALUATION.conf
+      (6) /opt/pr4-crs/rules/REQUEST-999-COMMON-EXCEPTIONS-AFTER.conf
+      (6) /opt/pr4-crs/rules/RESPONSE-950-DATA-LEAKAGES.conf
+      (6) /opt/pr4-crs/rules/RESPONSE-951-DATA-LEAKAGES-SQL.conf
+      (6) /opt/pr4-crs/rules/RESPONSE-952-DATA-LEAKAGES-JAVA.conf
+      (6) /opt/pr4-crs/rules/RESPONSE-953-DATA-LEAKAGES-PHP.conf
+      (6) /opt/pr4-crs/rules/RESPONSE-954-DATA-LEAKAGES-IIS.conf
+      (6) /opt/pr4-crs/rules/RESPONSE-955-WEB-SHELLS.conf
+      (6) /opt/pr4-crs/rules/RESPONSE-956-DATA-LEAKAGES-RUBY.conf
+      (6) /opt/pr4-crs/rules/RESPONSE-959-BLOCKING-EVALUATION.conf
+      (6) /opt/pr4-crs/rules/RESPONSE-980-CORRELATION.conf
+    (6) /etc/apache2/mods-enabled/setenvif.conf
+    (6) /etc/apache2/mods-enabled/status.conf
+    (150) /etc/apache2/ports.conf
+    (222) /etc/apache2/conf-enabled/charset.conf
+    (222) /etc/apache2/conf-enabled/localized-error-pages.conf
+    (222) /etc/apache2/conf-enabled/other-vhosts-access-log.conf
+    (222) /etc/apache2/conf-enabled/security.conf
+    (222) /etc/apache2/conf-enabled/serve-cgi-bin.conf
+    (225) /etc/apache2/sites-enabled/000-default.conf
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using fec0::5054:ff:fe12:3456. Set the 'ServerName' directive globally to suppress this message
+SecRuleEngine On
+SecAuditEngine On
+SecAuditLogParts ABCEFHJKZ
+SecAuditLog /var/log/apache2/modsec_audit.log
+TraceEnable Off
+active
+SecComponentSignature "OWASP_CRS/4.31.0"

@@ -1,0 +1,5 @@
+12 HTTP responses matched the expected status codes.
+CRS rule IDs and inbound scores 3, 8, 23 verified in both modes.
+All three local rules generated a phase-1 denial only for their matching request.
+PHP returned id=3 and escaped the HTML in the XSS test.
+One CRS include tree loaded. Apache TraceEnable Off remained active.

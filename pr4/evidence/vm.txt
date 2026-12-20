@@ -1,0 +1,26 @@
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      1          127.0.0.1:8084      0.0.0.0:*          
+LISTEN 0      1          127.0.0.1:2224      0.0.0.0:*          
+pr4-waf
+6.8.0-155-generic
+status: done
+extended_status: done
+boot_status_code: enabled-by-generator
+last_update: Thu, 01 Jan 1970 00:00:06 +0000
+detail: DataSourceNoCloud [seed=/dev/vdb]
+errors: []
+recoverable_errors: {}
+lo               UNKNOWN        127.0.0.1/8 
+enp0s2           UP             10.0.2.15/24 metric 100 
+               total        used        free      shared  buff/cache   available
+Mem:             955         300         402           4         405         654
+Swap:              0           0           0
+NAME     SIZE TYPE MOUNTPOINTS
+sr0     1024M rom  
+vda       10G disk 
+├─vda1     9G part /
+├─vda14    4M part 
+├─vda15  106M part /boot/efi
+└─vda16  913M part /boot
+vdb      370K disk 
+2

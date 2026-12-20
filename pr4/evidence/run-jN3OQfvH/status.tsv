@@ -1,0 +1,13 @@
+stage	case	http_code
+detection	normal	200
+detection	sqli	200
+detection	xss	200
+blocking	normal	200
+blocking	sqli	403
+blocking	xss	403
+custom	ua-block	403
+custom	ua-pass	200
+custom	trace-block	403
+custom	trace-pass	200
+custom	marker-block	403
+custom	marker-pass	200

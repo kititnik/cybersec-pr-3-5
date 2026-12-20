@@ -1,0 +1,19 @@
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+qemu-img version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       5.3Gi       521Mi       885Mi       2.9Gi       2.2Gi
+Swap:          2.0Gi       1.9Gi        80Mi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p8   73G   54G   16G  77% /
+crw-rw----+ 1 root kvm 10, 232 Dec 19 16:34 /dev/kvm
+ubuntu-24.04-minimal-cloudimg-amd64.img.part: OK
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Get:1 http://ru.archive.ubuntu.com/ubuntu noble-updates/main amd64 ovmf all 2024.02-2ubuntu0.10 [5188 kB]
+Fetched 5188 kB in 18s (285 kB/s)
+Formatting 'disk.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=10737418240 backing_file=ubuntu-24.04-minimal-cloudimg-amd64.img backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
