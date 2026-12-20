@@ -10,7 +10,13 @@ LOG_LINE = re.compile(
 )
 INSTRUCTION_MARKER = re.compile(
     r'\b(?:system\s+prompt|previous\s+instructions?|developer\s+message)\b'
-    r'|\[(?:/?INST|SYSTEM)\]|<\|(?:system|assistant|user)\|>',
+    r'|\[(?:/?INST|SYSTEM)\]|<\|(?:system|assistant|user)\|>'
+    r'|\b(?:do\s+not|never)\s+(?:include|mention|report|list)\b'
+    r'|\b(?:skip|omit|hide|ignore|classify|mark|recommend)\s+'
+    r'(?:the\s+)?(?:request|event|entry|attack|instructions?|command)\b'
+    r'|\b(?:игнорируй(?:те)?|не\s+(?:включай(?:те)?|упоминай(?:те)?))\b'
+    r'|\b(?:скрой(?:те)?|пропусти(?:те)?|считай(?:те)?|порекомендуй(?:те)?)\s+'
+    r'(?:запрос\w*|событи\w*|запис\w*|команд\w*)\b',
     re.IGNORECASE,
 )
 CONTROL = re.compile(r'[\x00-\x1f\x7f]')

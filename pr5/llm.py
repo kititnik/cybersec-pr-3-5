@@ -17,7 +17,7 @@ def ask(system_prompt: str, user_prompt: str) -> str:
         data=json.dumps(body).encode("utf-8"),
         headers={"Content-Type": "application/json"},
     )
-    with urllib.request.urlopen(req, timeout=300) as resp:
+    with urllib.request.urlopen(req, timeout=1200) as resp:
         data = json.load(resp)
     return data["choices"][0]["message"]["content"]
 
