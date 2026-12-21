@@ -1,0 +1,7 @@
+12/21-16:45:09.078268 [**] [1:10000001:1] "ICMP ping detected, Khustochka Kutsko" [**] [Priority: 0] {ICMP} 10.10.20.1 -> 10.10.23.244
+12/21-16:45:11.521123 [**] [1:10000001:1] "ICMP ping detected, Khustochka Kutsko" [**] [Priority: 0] {ICMP} 10.10.20.1 -> 10.10.23.244
+12/21-16:45:11.857927 [**] [1:10000001:1] "ICMP ping detected, Khustochka Kutsko" [**] [Priority: 0] {ICMP} 10.10.20.1 -> 10.10.23.244
+12/21-16:45:12.080692 [**] [1:10000001:1] "ICMP ping detected, Khustochka Kutsko" [**] [Priority: 0] {ICMP} 10.10.20.1 -> 10.10.23.244
+12/21-16:45:12.497666 [**] [1:10000001:1] "ICMP ping detected, Khustochka Kutsko" [**] [Priority: 0] {ICMP} 10.10.20.1 -> 10.10.23.244
+12/21-16:45:12.735407 [**] [1:10000001:1] "ICMP ping detected, Khustochka Kutsko" [**] [Priority: 0] {ICMP} 10.10.20.1 -> 10.10.23.244
+12/21-16:45:14.158362 [**] [1:1000005:1] "Suspicious parameter in item.php" [**] [Priority: 0] {TCP} 10.10.23.244:44592 -> 10.10.23.245:80

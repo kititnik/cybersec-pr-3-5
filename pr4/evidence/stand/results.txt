@@ -1,0 +1,22 @@
+Стенд: ВМ1 сервер Apache + ModSecurity 2 + CRS 4.31.0, 10.10.23.245
+        ВМ2 Snort 3, 10.10.23.244, с неё отправлялись все запросы
+
+DetectionOnly
+GET /item.php?id=3 OR 1=1               200   score 8    942100, 949110
+GET /item.php?id=<script>alert(1)...    200   score 23   941100, 941110, 941160, 941390, 949110
+
+SecRuleEngine On
+GET /item.php?id=3 OR 1=1               403   score 8    942100, 949110
+GET /item.php?id=<script>alert(1)...    403   score 23   941100, 941110, 941160, 941390, 949110
+GET /item.php?id=3                      200
+
+Правила варианта (custom_rules.conf)
+User-Agent: sqlmap/1.8                  403   1009001 "Custom rule KHUSTOCHKA KUTSKO: scanner User-Agent"
+TRACE /                                 403   1009002 "Custom rule: TRACE method is forbidden"
+GET /item.php?id=3                      200
+
+Сквозной сценарий, ModSecurity On, Snort с правилом sid 1000005
+запрос                     Snort                  ModSecurity                     ответ
+id=3 OR 1=1                1000005 сработало      942100, 949110                  403
+id=<script>alert(1)...     нет                    941100, 941110, 941160, 941390  403
+id=3                       нет                    нет                             200
