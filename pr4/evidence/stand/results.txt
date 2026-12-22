@@ -16,7 +16,8 @@ TRACE /                                 403   1009002 "Custom rule: TRACE method
 GET /item.php?id=3                      200
 
 Сквозной сценарий, ModSecurity On, Snort с правилом sid 1000005
+alert tcp any any -> $HOME_NET 80 (msg:"Suspicious parameter in item.php"; flow:to_server,established; http_uri; content:"/item.php"; content:"OR 1=1"; sid:1000005; rev:1;)
 запрос                     Snort                  ModSecurity                     ответ
 id=3 OR 1=1                1000005 сработало      942100, 949110                  403
 id=<script>alert(1)...     нет                    941100, 941110, 941160, 941390  403
-id=3                       нет                    нет                             200
+id=3                       нет                    920350, 3 балла при пороге 5     200

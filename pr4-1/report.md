@@ -67,23 +67,33 @@ alert tcp any 21 -> $HOME_NET any (msg:"FTP failed login (530)"; content:"530"; 
 
 ## Правило 4: сканирование nmap
 
-С ВМ2 выполнено сканирование ВМ1: `nmap -p 1-20 10.10.23.245`.
+С ВМ2 выполнено сканирование ВМ1: `nmap -p 1-20 10.10.23.245`. Для сравнения перед этим отправлено 20 запросов на один порт 80.
+
+**Настройка `port_scan` в `snort.lua`:**
+```
+port_scan =
+{
+    protos = 'tcp',
+    scan_types = 'portscan',
+    tcp_window = 10,
+    tcp_ports = { scans = 16, rejects = 16, nets = 25, ports = 16 },
+}
+```
 
 **Правило:**
 ```
-alert tcp any any -> $HOME_NET any (msg:"Port scan, more than 15 SYN in 10 s"; flags:S; detection_filter:track by_src, count 15, seconds 10; sid:1000004; rev:2;)
+alert (msg:"Port scan, more than 15 ports in 10 s"; gid:122; sid:5; rev:1;)
 ```
 
 **Результат:**
 ```
-12/21-16:28:27.669882 [**] [1:1000004:2] "Port scan, more than 15 SYN in 10 s" [**] [Priority: 0] {TCP} 10.10.23.244:36278 -> 10.10.23.245:8
-12/21-16:28:27.669904 [**] [1:1000004:2] "Port scan, more than 15 SYN in 10 s" [**] [Priority: 0] {TCP} 10.10.23.244:51496 -> 10.10.23.245:9
-12/21-16:28:27.669923 [**] [1:1000004:2] "Port scan, more than 15 SYN in 10 s" [**] [Priority: 0] {TCP} 10.10.23.244:46344 -> 10.10.23.245:15
-12/21-16:28:27.669935 [**] [1:1000004:2] "Port scan, more than 15 SYN in 10 s" [**] [Priority: 0] {TCP} 10.10.23.244:51334 -> 10.10.23.245:12
-12/21-16:28:27.669949 [**] [1:1000004:2] "Port scan, more than 15 SYN in 10 s" [**] [Priority: 0] {TCP} 10.10.23.244:40730 -> 10.10.23.245:7
-12/21-16:28:27.669968 [**] [1:1000004:2] "Port scan, more than 15 SYN in 10 s" [**] [Priority: 0] {TCP} 10.10.23.244:50752 -> 10.10.23.245:20
-12/21-16:28:27.669979 [**] [1:1000004:2] "Port scan, more than 15 SYN in 10 s" [**] [Priority: 0] {TCP} 10.10.23.244:45974 -> 10.10.23.245:1
+12/22-19:00:47.793812 [**] [122:5:1] "Port scan, more than 15 ports in 10 s" [**] [Priority: 0] {TCP} 10.10.23.244:52898 -> 10.10.23.245:17
 ```
 
 **Вывод:** 
-`nmap` отправляет SYN на каждый из 20 портов. Правило находит такие пакеты по `flags:S`, а `detection_filter` считает их для каждого отправителя. Первые 15 за 10 секунд пропускаются, на следующие приходит оповещение.
+`nmap` отправляет SYN на каждый из 20 портов. Обычное правило с `detection_filter` считает только пакеты, а не порты, поэтому используется модуль `port_scan`. Он считает SYN и смены порта за 10 секунд и на 16-м порту создаёт событие `122:5`, а правило выводит его в журнал. На 20 запросов к одному порту оповещения нет.
+
+## Источники
+
+1. Snort Documents - https://www.snort.org/documents
+2. Snort 3 User Manual, раздел port_scan - https://github.com/snort3/snort3/blob/master/doc/user/port_scan.txt
